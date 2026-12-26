@@ -483,9 +483,6 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
     <span class="sun-dot"></span>
     <span class="callout-tag">Our Sun · 1 R☉ (to scale)</span>
   </div>
-  <div class="callout" id="call-planet">
-    <span class="callout-tag blue">Speculative World · b Centauri Analogue</span>
-  </div>
   <div class="callout" id="call-jwst">
     <span class="callout-tag blue">Earendel · &gt;4,000× Lensed on Critical Curve</span>
   </div>
@@ -522,10 +519,9 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
   </button>
   <div class="dock-sep" aria-hidden="true"></div>
   <button class="dock-btn" data-view="binary">Binary<span class="hide-sm"> Stars</span></button>
-  <button class="dock-btn" data-view="planet"><span class="hide-sm">Outer </span>World</button>
   <button class="dock-btn" data-view="surface">Surface</button>
-  <button class="dock-btn" data-view="cluster">Cluster</button>
-  <button class="dock-btn" data-view="jwst">JWST</button>
+  <button class="dock-btn" data-view="cluster">Cluster<span class="hide-sm"> Model</span></button>
+  <button class="dock-btn" data-view="jwst">JWST<span class="hide-sm"> From Earth</span></button>
 </nav>
 
 <aside class="drawer" id="drawer-controls" hidden aria-label="Observatory optics and model controls">
@@ -561,10 +557,6 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
   </div>
 
   <div class="ctrl-group">
-    <label class="toggle-row" style="margin-bottom:6px;">
-      <span>Speculative outer gas giant (b Centauri type)</span>
-      <input type="checkbox" id="chk-planet" checked>
-    </label>
     <label class="toggle-row">
       <span>Show our Sun to scale (1 R☉)</span>
       <input type="checkbox" id="chk-sun">
@@ -603,8 +595,7 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
     <p><strong>P Cygni &amp; AG Carinae (~5,000–20,000 ly):</strong> Massive B-hypergiants &amp; Luminous Blue Variables (~15,000–18,000 K, 1–4 × 10⁶ L☉) sitting right near the <em>Eddington limit</em> — matching Earendel’s extreme luminosity, glowing radiative coronal plumes, and translucent outflow veils.</p>
     <p><strong>Massive Colliding-Wind Binaries (e.g. WR 140, Eta Carinae):</strong> JWST NIRCam hints at a cooler, redder companion beside Earendel. Where a blazing B-star’s wind hits a cooler giant’s wind, physics carves a curved, luminous <strong>bow shock</strong> wrapping around the companion.</p>
     <div class="science-divider">Could a Star Like Earendel Hold Planets?</div>
-    <p><strong>No Earth-like inner worlds:</strong> Earendel’s fierce UV radiation blasts away close-in gas and dust via <em>photoevaporation</em>, and 900 million years after the Big Bang the universe had very little iron or silicon to build rocky planets.</p>
-    <p><strong>The <em>b Centauri b</em> surprise (imaginative outer giant):</strong> In 2021, ESO’s Very Large Telescope directly imaged <strong>b Centauri b</strong> — an 11-Jupiter-mass gas giant orbiting a massive hot B-type binary 556 AU out! Formed directly by gravitational gas collapse (needing no rocky core), a similar newborn giant orbiting far out from Earendel would glow faintly with internal birth-heat on its night side, wear an electric-sapphire crescent day side, and trail a ghostly UV-stripped hydrogen tail. Tap <em>Outer World</em> to visit this speculative planet (or toggle it off in <em>Optics</em>).</p>
+    <p><strong>Almost certainly no inner rocky worlds:</strong> Earendel’s blistering UV radiation strips away close-in gas and dust via <em>photoevaporation</em>, and 900 million years after the Big Bang there were very few heavy elements (iron/silicon) to form Earth-like cores. Only an extreme wide-orbit gas giant (hundreds of AU out, like the real <em>b Centauri b</em> system) could survive — far outside this close-up binary view.</p>
     <div class="science-divider">Active Scientific Debate</div>
     <p><strong>Binary Star vs Compact Cluster:</strong> JWST NIRSpec spectroscopy (Pascale et al. 2025) showed Earendel’s spectrum can also fit a dense infant cluster of primordial stars, while discoverer Brian Welch notes a massive star or binary remains viable. Switch models in <em>Optics</em>.</p>
   </div>
@@ -671,8 +662,7 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
   };
 
   const VIEWS = {
-    binary:  { yaw: -0.28, pitch: 0.14, dist: 5.20, tx:  0.22, ty: -0.02, tz: 0.00, persp: 'local', model: 'binary' },
-    planet:  { yaw: -0.52, pitch: 0.11, dist: 1.52, tx: -1.52, ty: -0.26, tz: 2.02, persp: 'local', model: 'binary', focusPlanet: true },
+    binary:  { yaw: -0.26, pitch: 0.13, dist: 5.05, tx:  0.24, ty: -0.02, tz: 0.00, persp: 'local', model: 'binary' },
     surface: { yaw:  0.12, pitch: 0.06, dist: 2.05, tx: -0.14, ty: -0.02, tz: 0.00, persp: 'local', model: 'binary' },
     cluster: { yaw: -0.22, pitch: 0.12, dist: 4.90, tx:  0.00, ty:  0.00, tz: 0.00, persp: 'local', model: 'cluster' },
     jwst:    { yaw:  0.00, pitch: 0.00, dist: 5.50, tx:  0.00, ty:  0.00, tz: 0.00, persp: 'jwst',  model: 'binary' }
@@ -685,15 +675,13 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
     model: initialModel === 'cluster' ? 'cluster' : 'binary',
     persp: initialPersp === 'jwst' ? 'jwst' : 'local',
     showSun: false,
-    showPlanet: true,
-    focusPlanet: false,
     flying: !stillMode && !reducedMotion && !initialView && initialPersp !== 'jwst',
     flyT: stillMode ? Math.max(0, Math.min(1, stillTime)) : 0.05,
     time: stillMode ? stillTime * 22.0 : 0.0,
-    yaw: -0.38, pitch: 0.15, dist: 6.10,
-    tx: -0.10, ty: -0.05, tz: 0.25,
-    tYaw: -0.38, tPitch: 0.15, tDist: 6.10,
-    ttx: -0.10, tty: -0.05, ttz: 0.25,
+    yaw: -0.28, pitch: 0.14, dist: 5.45,
+    tx: 0.24, ty: -0.02, tz: 0.0,
+    tYaw: -0.28, tPitch: 0.14, tDist: 5.45,
+    ttx: 0.24, tty: -0.02, ttz: 0.0,
     dragging: false, lastX: 0, lastY: 0, pinchDist: 0,
     keys: new Set(),
     hudHidden: cleanParam,
@@ -703,14 +691,14 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
   };
 
   function evalFlightPath(u) {
-    // Cinematic approach: sweep past the speculative ringed outer gas giant overlooking Earendel -> glide across the binary pair -> approach Earendel's boiling sapphire surface
+    // Majestic approach: wide cosmic-dawn binary view -> glide smoothly toward Earendel's boiling sapphire surface
     const s = u * u * (3.0 - 2.0 * u);
-    const dist = 6.25 * Math.pow(0.34, Math.pow(u, 0.90));
-    const yaw = -0.44 + 0.64 * s + 0.06 * Math.sin(u * Math.PI * 1.4);
-    const pitch = 0.14 - 0.08 * s + 0.03 * Math.sin(u * Math.PI * 2.0);
-    const tx = -0.22 * (1.0 - s) + 0.16 * Math.sin(u * Math.PI);
-    const ty = -0.08 * (1.0 - s);
-    const tz = 0.35 * (1.0 - s);
+    const dist = 5.55 * Math.pow(0.36, Math.pow(u, 0.92));
+    const yaw = -0.30 + 0.50 * s + 0.07 * Math.sin(u * Math.PI * 1.4);
+    const pitch = 0.14 - 0.09 * s + 0.03 * Math.sin(u * Math.PI * 2.0);
+    const tx = 0.26 * (1.0 - s * 0.80);
+    const ty = -0.02;
+    const tz = 0.0;
     return { yaw, pitch, dist, tx, ty, tz };
   }
 
@@ -876,9 +864,7 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
   uniform float uFovScale;
   uniform int   uClusterMode;
   uniform int   uJwstMode;
-  uniform int   uShowPlanet;
   uniform vec3  uCompPos;
-  uniform vec3  uPlanetPos;
   uniform float uExposure;
   uniform float uGlareMul;
   uniform float uUvBoost;
@@ -890,7 +876,6 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
   const vec3  PRIM_POS = vec3(-0.22, 0.00, 0.00);
   const float PRIM_RAD = 0.84;
   const float COMP_RAD = 0.23;
-  const float PLANET_RAD = 0.21;
 
   vec3 hash33(vec3 p3) {
     p3 = fract(p3 * vec3(0.1031, 0.1030, 0.0973));
@@ -1148,137 +1133,6 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
     return accum * (0.34 * ndCut);
   }
 
-  // ---------------------------------------------------------------------------
-  // Speculative Wide-Orbit Primordial Super-Jupiter ("b Centauri b" Analogue!)
-  // Banded H/He clouds, blazing sapphire crescent from Earendel, newborn night-side
-  // thermal glow, translucent ring with true 3D shadow, and UV photoevaporating H tail!
-  // ---------------------------------------------------------------------------
-  vec3 shadePlanet(vec3 hitP, vec3 N, vec3 viewDir, vec3 planetPos, vec3 primPos, vec3 compPos) {
-    // Tilted planetary spin axis (22 deg obliquity)
-    vec3 lp = N;
-    lp.xy = rot2(0.36) * lp.xy;
-    lp.xz = rot2(uTime * 0.11) * lp.xz;
-
-    // Banded zonal hydrogen-helium gas-giant weather belts + swirling storm eddies!
-    float lat = lp.y;
-    vec3 sampleP = vec3(lp.x * 1.4, lp.y * 4.2, lp.z * 1.4);
-    float warp = (texture(uPlasmaVol, sampleP * 0.42).r - 0.5) * 0.26;
-    float bands = 0.5 + 0.5 * sin((lat + warp) * 22.0 + sin(lat * 9.0) * 1.2);
-    float swirl = texture(uPlasmaVol, vec3(lp.x * 2.2 + warp, lp.y * 5.5, lp.z * 2.2) + vec3(uTime * 0.015, 0.0, 0.0)).g;
-    float fineCloud = texture(uPlasmaVol, lp * 3.8 + vec3(warp * 0.6)).r;
-
-    // Primordial H/He atmosphere albedo (deep indigo-slate belts + dusty cream-azure zones)
-    vec3 beltCol = vec3(0.11, 0.15, 0.26);
-    vec3 zoneCol = vec3(0.46, 0.56, 0.72);
-    vec3 stormCol = vec3(0.68, 0.56, 0.44);
-    vec3 albedo = mix(beltCol, zoneCol, smoothstep(0.22, 0.80, bands * 0.72 + fineCloud * 0.28));
-    albedo = mix(albedo, stormCol, pow(clamp(swirl * 0.7 + fineCloud * 0.3, 0.0, 1.0), 3.2) * 0.45);
-
-    // Primary illumination from Earendel (blazing 15,000 K electric blue-white!)
-    vec3 L1 = normalize(primPos - hitP);
-    float ndl1 = dot(N, L1);
-    float diff1 = smoothstep(-0.08, 0.92, ndl1);
-
-    // Secondary soft warm fill light from Earendel's cooler golden companion star
-    vec3 L2 = normalize(compPos - hitP);
-    float diff2 = max(0.0, dot(N, L2));
-
-    // Specular forward atmospheric sheen & electric sapphire Rayleigh rim on sunlit crescent!
-    float mu = clamp(dot(N, viewDir), 0.0, 1.0);
-    float fresnel = pow(1.0 - mu, 3.2);
-    vec3 sunLight = vec3(0.58, 0.84, 1.18) * 1.55;
-    vec3 compLight = vec3(1.00, 0.58, 0.24) * 0.28;
-
-    vec3 col = albedo * (sunLight * diff1 + compLight * diff2);
-
-    // Rayleigh atmospheric blue haze wrapping around the crescent terminator!
-    float atmoRim = fresnel * smoothstep(-0.22, 0.55, ndl1);
-    col += vec3(0.32, 0.72, 1.15) * atmoRim * 1.45;
-    // Soft twilight scattering band right along the day-night terminator
-    float term = exp(-pow((ndl1 + 0.02) / 0.16, 2.0)) * (0.45 + 0.55 * fresnel);
-    col += vec3(0.28, 0.54, 0.95) * term * 0.34;
-
-    // Newborn giant internal thermal glow peeking faintly through dark cloud breaks on the night side!
-    float nightMask = smoothstep(0.15, -0.35, ndl1);
-    float cloudGap = pow(clamp(1.0 - (bands * 0.65 + fineCloud * 0.35), 0.0, 1.0), 2.4);
-    col += vec3(0.88, 0.26, 0.06) * nightMask * cloudGap * 0.22;
-
-    return applySpectrum(col, 0.5);
-  }
-
-  // Translucent tilted icy/primordial planetary ring with real 3D planet shadow!
-  vec4 renderPlanetRing(vec3 ro, vec3 rd, vec3 planetPos, vec3 primPos, float tMax) {
-    vec3 ringN = normalize(vec3(-0.28, 0.92, 0.26));
-    float denom = dot(rd, ringN);
-    if (abs(denom) < 0.001) return vec4(0.0);
-    float t = dot(planetPos - ro, ringN) / denom;
-    if (t <= 0.02 || t >= tMax) return vec4(0.0);
-
-    vec3 p = (ro + rd * t) - planetPos;
-    float r = length(p);
-    float rIn = PLANET_RAD * 1.38;
-    float rOut = PLANET_RAD * 2.48;
-    if (r < rIn || r > rOut) return vec4(0.0);
-
-    float u = (r - rIn) / (rOut - rIn);
-    float edgeFade = smoothstep(0.0, 0.10, u) * smoothstep(1.0, 0.86, u);
-    // Concentric resonant ringlet bands + Cassini-style gap
-    float ringlets = 0.55 + 0.45 * sin(u * 42.0 + sin(u * 13.0) * 1.5);
-    float gap = 1.0 - 0.82 * exp(-pow((u - 0.62) / 0.045, 2.0));
-    float alpha = edgeFade * (0.14 + 0.34 * ringlets) * gap;
-
-    // Soft penumbra shadow cast by the gas giant onto its own ring (real extended-star penumbra from giant Earendel!)
-    vec3 hitP = ro + rd * t;
-    vec3 toStar = normalize(primPos - hitP);
-    vec3 oc = hitP - planetPos;
-    float proj = dot(-oc, toStar);
-    float shadow = 1.0;
-    if (proj > 0.0) {
-      float perp = length(oc + toStar * proj);
-      shadow = smoothstep(PLANET_RAD * 0.88, PLANET_RAD * 1.14, perp);
-    }
-
-    vec3 ringCol = mix(vec3(0.56, 0.80, 1.08), vec3(0.86, 0.92, 1.04), ringlets) * (0.06 + 0.84 * shadow);
-    // In deep shadow the icy ring barely scatters light (keeps shadowed side velvety dark instead of grey!)
-    float finalAlpha = clamp(alpha * mix(0.18, 1.0, shadow), 0.0, 0.72);
-    return vec4(applySpectrum(ringCol, 0.6), finalAlpha);
-  }
-
-  // Silky UV-Photoevaporating Hydrogen Comet-Tail streaming directly away from Earendel!
-  vec3 renderPhotoevapTail(vec3 ro, vec3 rd, vec3 planetPos, vec3 primPos, float tStop) {
-    vec3 awayDir = normalize(planetPos - primPos);
-    vec3 tailCenter = planetPos + awayDir * 0.55;
-    float boundR = 0.92;
-    vec2 hit = hitSphere(ro, rd, tailCenter, boundR);
-    if (hit.y < 0.0) return vec3(0.0);
-
-    float tNear = max(0.02, hit.x);
-    float tFar  = min(hit.y, tStop);
-    if (tFar <= tNear) return vec3(0.0);
-
-    int N = 18;
-    float ds = (tFar - tNear) / float(N);
-    float t = tNear + ds * ign(gl_FragCoord.xy + 29.0) * 0.6;
-    vec3 tailCol = applySpectrum(vec3(0.36, 0.72, 1.08), 1.0);
-    vec3 accum = vec3(0.0);
-
-    for (int i = 0; i < N; i++) {
-      vec3 wp = ro + rd * t;
-      vec3 p  = wp - planetPos;
-      float sFade = smoothstep(boundR, boundR * 0.48, length(wp - tailCenter));
-      float dAlong = dot(p, awayDir);
-      if (dAlong > -0.05 && dAlong < 1.35) {
-        float dPerp = length(p - awayDir * dAlong);
-        float coneR = PLANET_RAD * (0.95 + 0.52 * max(0.0, dAlong));
-        float shell = exp(-pow(dPerp / coneR, 2.0) * 2.2) * smoothstep(-0.04, 0.16, dAlong) * exp(-max(0.0, dAlong) * 1.95);
-        float wisp = 0.45 + 0.85 * texture(uPlasmaVol, (p - awayDir * uTime * 0.18) * 2.2).a;
-        accum += tailCol * shell * wisp * sFade * ds;
-      }
-      t += ds;
-    }
-    return accum * 0.55;
-  }
-
   // Natural silky optical corona halo (NO thick curved laser beams across the screen!)
   // Uses true straight screen-space projection for ultra-delicate pin-thin star glints only when small/distant!
   vec3 renderOpticalGlare(vec3 ro, vec3 rd, vec3 center, float starRad, vec3 col, float power, float tOcc, vec2 ndc, float aspect) {
@@ -1473,17 +1327,14 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
 
     if (uClusterMode == 0) {
       // =======================================================================
-      // MODEL 1: B-TYPE SUPERGIANT BINARY + SPECULATIVE OUTER WORLD
+      // MODEL 1: B-TYPE SUPERGIANT BINARY (Welch et al. / JWST NIRCam)
       // =======================================================================
-      vec2 hPrim   = hitSphere(ro, rd, PRIM_POS, PRIM_RAD);
-      vec2 hComp   = hitSphere(ro, rd, uCompPos, COMP_RAD);
-      vec2 hPlanet = (uShowPlanet == 1) ? hitSphere(ro, rd, uPlanetPos, PLANET_RAD) : vec2(-1.0);
+      vec2 hPrim = hitSphere(ro, rd, PRIM_POS, PRIM_RAD);
+      vec2 hComp = hitSphere(ro, rd, uCompPos, COMP_RAD);
 
-      // Resolve nearest solid 3D body (Earendel, companion star, or speculative wide-orbit gas giant)
       int hitId = 0;
-      if (hPrim.x > 0.02 && hPrim.x < bestT)   { bestT = hPrim.x; hitId = 1; }
-      if (hComp.x > 0.02 && hComp.x < bestT)   { bestT = hComp.x; hitId = 2; }
-      if (hPlanet.x > 0.02 && hPlanet.x < bestT) { bestT = hPlanet.x; hitId = 3; }
+      if (hPrim.x > 0.02 && hPrim.x < bestT) { bestT = hPrim.x; hitId = 1; }
+      if (hComp.x > 0.02 && hComp.x < bestT) { bestT = hComp.x; hitId = 2; }
 
       if (hitId == 1) {
         vec3 hitP = ro + rd * bestT;
@@ -1497,27 +1348,14 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
         vec3 dirToPrim = normalize(PRIM_POS - hitP);
         // JWST-hinted cooler, redder companion (~5,500 K evolved giant/supergiant irradiated blue by Earendel!)
         color = shadePhotosphere(N, -rd, 5500.0, -0.075, 3.05, 0.0, dirToPrim, vec3(0.32, 0.66, 1.05));
-      } else if (hitId == 3) {
-        vec3 hitP = ro + rd * bestT;
-        vec3 N = normalize(hitP - uPlanetPos);
-        color = shadePlanet(hitP, N, -rd, uPlanetPos, PRIM_POS, uCompPos);
       }
 
-      // Add coronal wind plumes, subtle rapid-rotator equatorial veil & delicate colliding-wind bow shock!
+      // Coronal wind plumes, subtle rapid-rotator equatorial veil & delicate colliding-wind bow shock!
       color += renderStellarWind(ro, rd, PRIM_POS, PRIM_RAD, 1.0, bestT, 1.00);
       color += renderStellarWind(ro, rd, uCompPos, COMP_RAD, 0.0, bestT, 0.45);
       color += renderBowShock(ro, rd, PRIM_POS, uCompPos, bestT);
 
-      // Composite speculative outer gas giant's translucent ring + UV-photoevaporating hydrogen tail!
-      if (uShowPlanet == 1) {
-        vec4 ring = renderPlanetRing(ro, rd, uPlanetPos, PRIM_POS, bestT);
-        if (ring.a > 0.001) {
-          color = mix(color, ring.rgb, ring.a);
-        }
-        color += renderPhotoevapTail(ro, rd, uPlanetPos, PRIM_POS, bestT);
-      }
-
-      // Add smooth natural optical corona halo
+      // Smooth natural optical corona halo
       color += renderOpticalGlare(ro, rd, PRIM_POS, PRIM_RAD, vec3(0.42, 0.76, 1.00), 1.00, bestT, ndc, aspect);
       color += renderOpticalGlare(ro, rd, uCompPos, COMP_RAD, vec3(1.00, 0.62, 0.28), 0.34, bestT, ndc, aspect);
 
@@ -1760,7 +1598,7 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
   };
   [
     'uPlasmaVol','uRes','uTime','uCamPos','uCamRight','uCamUp','uCamFwd',
-    'uFovScale','uClusterMode','uJwstMode','uShowPlanet','uCompPos','uPlanetPos',
+    'uFovScale','uClusterMode','uJwstMode','uCompPos',
     'uExposure','uGlareMul','uUvBoost','uRedshiftMix','uNdContrast','uWindSteps'
   ].forEach(k => { U.sc[k] = gl.getUniformLocation(progScene, k); });
 
@@ -1774,17 +1612,6 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
       -0.22 + Math.cos(ang) * orbitR,
       0.26 * Math.sin(ang) + 0.14,
       Math.sin(ang) * orbitR * 0.72 - 0.35
-    ];
-  }
-
-  function getPlanetPos() {
-    // Wide slow outer orbit (artistically compressed from b Centauri b's 556 AU so both world and blazing stars share one breathtaking frame!)
-    const ang = 2.14 + state.time * 0.012;
-    const orbitR = 2.88;
-    return [
-      -0.22 + Math.cos(ang) * orbitR,
-      -0.28 + 0.12 * Math.sin(ang),
-      Math.sin(ang) * orbitR * 0.86
     ];
   }
 
@@ -1825,11 +1652,10 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
   }
 
   const callSun = document.getElementById('call-sun');
-  const callPlanet = document.getElementById('call-planet');
   const callJwst = document.getElementById('call-jwst');
   const callArc = document.getElementById('call-arc');
 
-  function updateAnnotations(cam, fovScale, planetPos) {
+  function updateAnnotations(cam, fovScale) {
     if (state.persp === 'local' && state.model === 'binary' && state.showSun) {
       const sunPt = [-0.22 - 1.18 * cam.right[0] - 0.52 * cam.up[0],
                      -1.18 * cam.right[1] - 0.52 * cam.up[1],
@@ -1844,20 +1670,6 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
       }
     } else {
       callSun.classList.remove('visible');
-    }
-
-    if (state.persp === 'local' && state.model === 'binary' && state.showPlanet && state.focusPlanet) {
-      const pTag = [planetPos[0], planetPos[1] - 0.44, planetPos[2]];
-      const sp = projectToScreen(pTag, cam, fovScale);
-      if (sp && sp.x > 60 && sp.x < window.innerWidth - 60 && sp.y > 95 && sp.y < window.innerHeight - 85) {
-        callPlanet.style.left = sp.x + 'px';
-        callPlanet.style.top  = sp.y + 'px';
-        callPlanet.classList.add('visible');
-      } else {
-        callPlanet.classList.remove('visible');
-      }
-    } else {
-      callPlanet.classList.remove('visible');
     }
 
     if (state.persp === 'jwst') {
@@ -1878,13 +1690,12 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
   function renderFrame() {
     const cam = getCameraBasis();
     const compPos = getCompanionPos();
-    const planetPos = getPlanetPos();
     const sp = SPECTRA[state.spectrum].params;
     const aspect = targets.w / targets.h;
     const baseFov = aspect < 0.85 ? 36 : 25;
     const fovScale = Math.tan(baseFov * Math.PI / 180);
 
-    // 1. Raytraced 3D Star System + Tenuous Wind + Bow Shock + Speculative Outer World
+    // 1. Raytraced 3D Binary Star System + Coronal Wind + Bow Shock
     gl.bindFramebuffer(gl.FRAMEBUFFER, targets.scene.fbo);
     gl.viewport(0, 0, targets.w, targets.h);
     gl.useProgram(progScene);
@@ -1902,9 +1713,7 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
     gl.uniform1f(U.sc.uFovScale, fovScale);
     gl.uniform1i(U.sc.uClusterMode, state.model === 'cluster' ? 1 : 0);
     gl.uniform1i(U.sc.uJwstMode, state.persp === 'jwst' ? 1 : 0);
-    gl.uniform1i(U.sc.uShowPlanet, state.showPlanet ? 1 : 0);
     gl.uniform3fv(U.sc.uCompPos, compPos);
-    gl.uniform3fv(U.sc.uPlanetPos, planetPos);
     gl.uniform1f(U.sc.uExposure, sp[0]);
     gl.uniform1f(U.sc.uGlareMul, sp[1]);
     gl.uniform1f(U.sc.uUvBoost, sp[2]);
@@ -1958,7 +1767,7 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
     gl.uniform1f(U.cp.uExposure, sp[0]);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
-    updateAnnotations(cam, fovScale, planetPos);
+    updateAnnotations(cam, fovScale);
   }
 
   // ---------------------------------------------------------------------------
@@ -1975,7 +1784,6 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
   const telClass = document.getElementById('tel-class');
   const telView = document.getElementById('tel-view');
   const chkSun = document.getElementById('chk-sun');
-  const chkPlanet = document.getElementById('chk-planet');
   const btnHud = document.getElementById('btn-hud');
   const btnControls = document.getElementById('btn-controls');
   const btnScience = document.getElementById('btn-science');
@@ -2003,7 +1811,6 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
     document.querySelectorAll('#persp-grid .chip').forEach(b => b.classList.toggle('active', b.dataset.persp === state.persp));
 
     chkSun.checked = state.showSun;
-    chkPlanet.checked = state.showPlanet;
     document.body.classList.toggle('hud-hidden', state.hudHidden);
     btnHud.textContent = state.hudHidden ? 'Show UI' : 'Hide UI';
   }
@@ -2028,7 +1835,6 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
 
   btnFly.addEventListener('click', () => {
     state.persp = 'local';
-    state.focusPlanet = false;
     state.flying = !state.flying;
     if (state.flying && state.flyT >= 0.98) state.flyT = 0.0;
     document.querySelectorAll('#dock [data-view]').forEach(b => b.classList.remove('active'));
@@ -2041,17 +1847,8 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
     state.flying = false;
     state.persp = v.persp;
     state.model = v.model;
-    state.focusPlanet = !!v.focusPlanet;
-    if (v.focusPlanet) {
-      state.showPlanet = true;
-      // Frame the outer ringed gas giant cleanly in the lower-left foreground overlooking blazing Earendel & its golden companion!
-      const pp = getPlanetPos();
-      state.tYaw = -0.68; state.tPitch = 0.08; state.tDist = 1.62;
-      state.ttx = pp[0] + 0.42; state.tty = pp[1] + 0.06; state.ttz = pp[2] - 0.34;
-    } else {
-      state.tYaw = v.yaw; state.tPitch = v.pitch; state.tDist = v.dist;
-      state.ttx = v.tx; state.tty = v.ty; state.ttz = v.tz;
-    }
+    state.tYaw = v.yaw; state.tPitch = v.pitch; state.tDist = v.dist;
+    state.ttx = v.tx; state.tty = v.ty; state.ttz = v.tz;
     if (instant) {
       state.yaw = state.tYaw; state.pitch = state.tPitch; state.dist = state.tDist;
       state.tx = state.ttx; state.ty = state.tty; state.tz = state.ttz;
@@ -2071,18 +1868,17 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
     b.addEventListener('click', () => { state.spectrum = b.dataset.spectrum; syncUI(); if (stillMode || isSoftware) renderFrame(); });
   });
   document.querySelectorAll('#model-grid .chip').forEach(b => {
-    b.addEventListener('click', () => { state.model = b.dataset.model; state.persp = 'local'; state.focusPlanet = false; syncUI(); if (stillMode || isSoftware) renderFrame(); });
+    b.addEventListener('click', () => { state.model = b.dataset.model; state.persp = 'local'; syncUI(); if (stillMode || isSoftware) renderFrame(); });
   });
   document.querySelectorAll('#persp-grid .chip').forEach(b => {
     b.addEventListener('click', () => {
       state.persp = b.dataset.persp;
-      if (state.persp === 'jwst') { state.flying = false; state.focusPlanet = false; }
+      if (state.persp === 'jwst') state.flying = false;
       syncUI();
       if (stillMode || isSoftware) renderFrame();
     });
   });
   chkSun.addEventListener('change', () => { state.showSun = chkSun.checked; renderFrame(); });
-  chkPlanet.addEventListener('change', () => { state.showPlanet = chkPlanet.checked; if (!state.showPlanet) state.focusPlanet = false; renderFrame(); });
 
   rngFlight.addEventListener('input', () => {
     state.flying = false;
@@ -2208,7 +2004,6 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
     state,
     seek(u) {
       state.flying = false;
-      state.focusPlanet = false;
       state.flyT = Math.max(0, Math.min(1, u));
       const p = evalFlightPath(state.flyT);
       Object.assign(state, {
