@@ -21,15 +21,15 @@
 <style>
 :root {
   --bg: #020307;
-  --ink: rgba(244, 241, 234, 0.94);
-  --ink-soft: rgba(212, 220, 234, 0.72);
-  --ink-dim: rgba(168, 181, 202, 0.54);
-  --gold: #e8c38c;
-  --cyan: #8ed4ff;
-  --glass: rgba(6, 9, 16, 0.62);
-  --glass-strong: rgba(7, 11, 19, 0.84);
-  --line: rgba(214, 226, 246, 0.14);
-  --line-bright: rgba(232, 195, 140, 0.42);
+  --ink: rgba(244, 246, 250, 0.94);
+  --ink-soft: rgba(206, 218, 236, 0.76);
+  --ink-dim: rgba(154, 172, 198, 0.56);
+  --gold: #ecc88e;
+  --cyan: #86cfff;
+  --glass: rgba(5, 9, 17, 0.66);
+  --glass-strong: rgba(6, 10, 19, 0.88);
+  --line: rgba(196, 216, 246, 0.14);
+  --line-bright: rgba(134, 207, 255, 0.45);
   --serif: "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
@@ -53,18 +53,16 @@ html, body {
 }
 #gl:active { cursor: grabbing; }
 
-/* Subtle observatory header & dedication */
+/* Subtle top scientific header & dedication */
 #header {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  padding: max(18px, env(safe-area-inset-top)) 20px 28px;
-  background: linear-gradient(to bottom, rgba(2, 3, 7, 0.72) 0%, rgba(2, 3, 7, 0.32) 64%, rgba(2, 3, 7, 0.0) 100%);
+  top: 0; left: 0; right: 0;
+  padding: max(18px, env(safe-area-inset-top)) 20px 26px;
+  background: linear-gradient(to bottom, rgba(2, 3, 7, 0.74) 0%, rgba(2, 3, 7, 0.30) 64%, rgba(2, 3, 7, 0.0) 100%);
   text-align: center;
   pointer-events: none;
   z-index: 10;
-  transition: opacity 0.45s ease, transform 0.45s ease;
+  transition: opacity 0.4s ease;
 }
 
 .catalog-line {
@@ -77,30 +75,30 @@ html, body {
   font-size: 10.5px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(196, 214, 238, 0.68);
-  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.9);
+  color: rgba(186, 210, 242, 0.70);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.95);
 }
-.catalog-line .sep { color: rgba(232, 195, 140, 0.48); }
+.catalog-line .sep { color: rgba(236, 200, 142, 0.48); }
 
 #header h1 {
   margin-top: 5px;
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(22px, 3.1vw, 32px);
+  font-size: clamp(22px, 3.0vw, 31px);
   letter-spacing: 0.08em;
-  color: rgba(252, 249, 242, 0.95);
-  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.95);
+  color: rgba(250, 251, 255, 0.96);
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.96);
 }
 
 .dedication {
   margin: 6px auto 0;
-  max-width: 600px;
+  max-width: 620px;
   font-family: var(--serif);
   font-style: italic;
-  font-size: clamp(12.5px, 1.45vw, 14.5px);
+  font-size: clamp(12.5px, 1.4vw, 14.5px);
   line-height: 1.5;
-  color: rgba(238, 224, 200, 0.84);
-  text-shadow: 0 1px 16px rgba(0, 0, 0, 0.96), 0 0 28px rgba(0, 0, 0, 0.8);
+  color: rgba(238, 226, 204, 0.86);
+  text-shadow: 0 1px 16px rgba(0, 0, 0, 0.98), 0 0 24px rgba(0, 0, 0, 0.85);
 }
 .dedication .for-mum {
   font-style: normal;
@@ -109,30 +107,69 @@ html, body {
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--gold);
-  margin-right: 6px;
+  margin-right: 7px;
 }
 
-/* Telemetry corner (subtle scientific readout) */
+/* Telemetry corner */
 #telemetry {
   position: fixed;
   top: max(18px, env(safe-area-inset-top));
   left: max(18px, env(safe-area-inset-left));
   font-family: var(--mono);
   font-size: 10px;
-  line-height: 1.6;
+  line-height: 1.65;
   letter-spacing: 0.08em;
-  color: rgba(176, 194, 218, 0.56);
+  color: rgba(164, 186, 216, 0.58);
   pointer-events: none;
   z-index: 9;
   text-shadow: 0 1px 10px rgba(0, 0, 0, 0.95);
-  transition: opacity 0.4s ease;
+  transition: opacity 0.35s ease;
 }
-#telemetry strong {
-  color: rgba(232, 238, 248, 0.84);
-  font-weight: 500;
+#telemetry strong { color: rgba(230, 240, 255, 0.88); font-weight: 500; }
+
+/* Scientific 2D callout overlay (Sun-to-scale & JWST caustic annotations) */
+#annotations {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 8;
+  transition: opacity 0.35s ease;
+}
+.callout {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.callout.visible { opacity: 1; }
+.sun-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: #ffe39b;
+  box-shadow: 0 0 0 5px rgba(255, 227, 155, 0.14), 0 0 10px rgba(255, 214, 120, 0.95);
+  flex: 0 0 auto;
+}
+.callout-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(242, 232, 206, 0.88);
+  background: rgba(4, 7, 14, 0.72);
+  border: 1px solid rgba(236, 200, 142, 0.32);
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.callout-tag.blue {
+  color: rgba(188, 226, 255, 0.92);
+  border-color: rgba(134, 207, 255, 0.36);
 }
 
-/* Top-right quick icon actions */
+/* Top-right controls */
 #top-actions {
   position: fixed;
   top: max(18px, env(safe-area-inset-top));
@@ -142,7 +179,6 @@ html, body {
   z-index: 12;
   transition: opacity 0.35s ease;
 }
-
 .icon-btn {
   appearance: none;
   border: 1px solid var(--line);
@@ -162,7 +198,7 @@ html, body {
 .icon-btn:hover, .icon-btn[aria-expanded="true"] {
   border-color: var(--line-bright);
   color: var(--ink);
-  background: rgba(14, 20, 32, 0.82);
+  background: rgba(12, 20, 34, 0.84);
 }
 
 /* Bottom control bar */
@@ -173,19 +209,19 @@ html, body {
   transform: translateX(-50%);
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 8px;
+  gap: 5px;
+  padding: 5px 7px;
   background: var(--glass);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--line);
   border-radius: 999px;
-  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.58);
+  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.62);
   z-index: 12;
-  max-width: calc(100vw - 24px);
+  max-width: calc(100vw - 18px);
   overflow-x: auto;
   scrollbar-width: none;
-  transition: opacity 0.35s ease, transform 0.35s ease;
+  transition: opacity 0.35s ease;
 }
 #dock::-webkit-scrollbar { display: none; }
 
@@ -198,7 +234,7 @@ html, body {
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.02em;
-  padding: 7px 13px;
+  padding: 7px 12px;
   border-radius: 999px;
   cursor: pointer;
   white-space: nowrap;
@@ -207,39 +243,34 @@ html, body {
   gap: 6px;
   transition: background 0.18s, color 0.18s, border-color 0.18s;
 }
-.dock-btn:hover {
-  color: var(--ink);
-  background: rgba(255, 255, 255, 0.06);
-}
+.dock-btn:hover { color: var(--ink); background: rgba(255, 255, 255, 0.06); }
 .dock-btn.active {
-  color: #fff6e6;
-  background: rgba(232, 195, 140, 0.14);
-  border-color: rgba(232, 195, 140, 0.38);
+  color: #f4f9ff;
+  background: rgba(134, 207, 255, 0.14);
+  border-color: rgba(134, 207, 255, 0.42);
 }
 .dock-btn.primary {
-  color: #fff8ec;
-  background: rgba(142, 212, 255, 0.14);
-  border-color: rgba(142, 212, 255, 0.34);
+  color: #f6fbff;
+  background: rgba(134, 207, 255, 0.12);
+  border-color: rgba(134, 207, 255, 0.32);
 }
 .dock-btn.primary.active {
-  background: rgba(142, 212, 255, 0.24);
-  border-color: rgba(142, 212, 255, 0.62);
+  background: rgba(134, 207, 255, 0.22);
+  border-color: rgba(134, 207, 255, 0.60);
 }
-
 .dock-sep {
-  width: 1px;
-  height: 18px;
+  width: 1px; height: 18px;
   background: var(--line);
   flex: 0 0 1px;
   margin: 0 2px;
 }
 
-/* Side panels (Observatory controls / Science notes) */
+/* Side panels */
 .drawer {
   position: fixed;
   top: max(118px, calc(env(safe-area-inset-top) + 106px));
   right: max(18px, env(safe-area-inset-right));
-  width: min(350px, calc(100vw - 32px));
+  width: min(360px, calc(100vw - 32px));
   max-height: calc(100vh - 200px);
   overflow-y: auto;
   background: var(--glass-strong);
@@ -249,7 +280,7 @@ html, body {
   border-radius: 16px;
   padding: 18px 18px 16px;
   z-index: 15;
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.68);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.72);
   transition: opacity 0.24s ease, transform 0.24s ease;
   user-select: text;
 }
@@ -259,7 +290,6 @@ html, body {
   pointer-events: none;
   transform: translateY(-6px);
 }
-
 .drawer-head {
   display: flex;
   align-items: center;
@@ -274,39 +304,26 @@ html, body {
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--cyan);
 }
 .drawer-close {
-  appearance: none;
-  border: 0;
-  background: transparent;
-  color: var(--ink-dim);
-  font-size: 18px;
-  line-height: 1;
-  cursor: pointer;
-  padding: 2px 6px;
+  appearance: none; border: 0; background: transparent;
+  color: var(--ink-dim); font-size: 18px; line-height: 1;
+  cursor: pointer; padding: 2px 6px;
 }
 .drawer-close:hover { color: var(--ink); }
 
-.ctrl-group { margin-bottom: 15px; }
+.ctrl-group { margin-bottom: 14px; }
 .ctrl-group:last-child { margin-bottom: 0; }
 .ctrl-label {
-  display: flex;
-  justify-content: space-between;
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink-dim);
-  margin-bottom: 7px;
+  display: flex; justify-content: space-between;
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--ink-dim); margin-bottom: 7px;
 }
 .ctrl-label span:last-child { color: var(--ink-soft); }
 
-.chip-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-}
+.chip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .chip {
   appearance: none;
   border: 1px solid var(--line);
@@ -326,121 +343,109 @@ html, body {
   color: var(--ink-dim);
   margin-top: 2px;
 }
-.chip:hover { border-color: rgba(214, 226, 246, 0.32); color: var(--ink); }
+.chip:hover { border-color: rgba(196, 216, 246, 0.34); color: var(--ink); }
 .chip.active {
   border-color: var(--line-bright);
-  background: rgba(232, 195, 140, 0.12);
-  color: #fff6e6;
+  background: rgba(134, 207, 255, 0.13);
+  color: #f4f9ff;
 }
-.chip.active small { color: rgba(232, 195, 140, 0.85); }
+.chip.active small { color: rgba(164, 218, 255, 0.85); }
 
-input[type="range"] {
-  width: 100%;
-  accent-color: var(--gold);
+input[type="range"] { width: 100%; accent-color: var(--cyan); cursor: pointer; }
+
+.toggle-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 10px; border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line);
+  font-size: 12px; color: var(--ink-soft);
   cursor: pointer;
 }
+.toggle-row input { accent-color: var(--gold); cursor: pointer; }
 
 .science-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-bottom: 14px;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 8px; margin-bottom: 14px;
 }
 .metric {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--line);
   border-radius: 10px;
-  padding: 9px 10px;
+  padding: 8px 10px;
 }
 .metric .k {
-  font-family: var(--mono);
-  font-size: 9.5px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-family: var(--mono); font-size: 9px;
+  letter-spacing: 0.1em; text-transform: uppercase;
   color: var(--ink-dim);
 }
 .metric .v {
-  margin-top: 3px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
+  margin-top: 3px; font-size: 12.5px; font-weight: 500;
+  color: var(--ink); font-variant-numeric: tabular-nums;
 }
 
-.science-body {
-  font-size: 12.5px;
-  line-height: 1.58;
-  color: var(--ink-soft);
-}
+.science-body { font-size: 12.2px; line-height: 1.56; color: var(--ink-soft); }
 .science-body p { margin-bottom: 10px; }
 .science-body p:last-child { margin-bottom: 0; }
 .science-body strong { color: var(--ink); font-weight: 600; }
-.science-note {
-  margin-top: 12px;
-  padding-top: 10px;
+.science-divider {
+  margin: 12px 0 10px;
   border-top: 1px solid var(--line);
-  font-size: 11.5px;
-  line-height: 1.5;
-  color: var(--ink-dim);
+  padding-top: 10px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
 }
 
 .hint-line {
   position: fixed;
-  bottom: max(68px, calc(env(safe-area-inset-bottom) + 52px));
+  bottom: max(66px, calc(env(safe-area-inset-bottom) + 50px));
   left: 50%;
   transform: translateX(-50%);
   font-family: var(--mono);
   font-size: 10px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(186, 202, 224, 0.45);
+  color: rgba(178, 198, 224, 0.44);
   pointer-events: none;
   z-index: 9;
   white-space: nowrap;
-  transition: opacity 0.5s ease;
+  transition: opacity 0.4s ease;
 }
 
-/* Clean full-screen viewing mode */
 body.hud-hidden #header,
 body.hud-hidden #telemetry,
 body.hud-hidden #dock,
 body.hud-hidden .drawer,
-body.hud-hidden .hint-line {
+body.hud-hidden .hint-line,
+body.hud-hidden #annotations {
   opacity: 0 !important;
   pointer-events: none !important;
 }
 body.hud-hidden #top-actions { opacity: 0.25; }
 body.hud-hidden #top-actions:hover { opacity: 1; }
 
-/* Loading & fallback overlay */
 #loading {
   position: fixed; inset: 0;
   display: grid; place-items: center;
-  background: radial-gradient(ellipse at 50% 48%, #0a101d 0%, #020307 70%);
+  background: radial-gradient(ellipse at 50% 48%, #07101f 0%, #020307 70%);
   z-index: 30;
-  transition: opacity 0.55s ease;
+  transition: opacity 0.4s ease;
 }
 #loading.done { opacity: 0; pointer-events: none; }
 .load-box { text-align: center; padding: 24px; }
 .load-box .tag {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--gold);
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.22em; text-transform: uppercase; color: var(--cyan);
 }
 .load-box h2 {
-  margin-top: 8px;
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: 28px;
-  letter-spacing: 0.08em;
+  margin-top: 8px; font-family: var(--serif);
+  font-weight: 400; font-size: 28px; letter-spacing: 0.08em;
 }
 .load-box p {
-  margin-top: 10px;
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--ink-dim);
+  margin-top: 10px; font-family: var(--mono);
+  font-size: 11px; color: var(--ink-dim);
 }
 
 @media (max-width: 760px) {
@@ -456,27 +461,43 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
 </style>
 </head>
 <body>
-<canvas id="gl" aria-label="Interactive 3D volumetric visualization of Earendel (WHL0137-LS)"></canvas>
+<canvas id="gl" aria-label="Interactive 3D scientific star-system visualization of Earendel (WHL0137-LS)"></canvas>
 
 <div id="loading" role="status" aria-live="polite">
   <div class="load-box">
     <div class="tag">WHL0137-LS · z ≈ 6.2</div>
     <h2>Earendel</h2>
-    <p id="load-status">Synthesizing 3D volumetric radiation field…</p>
+    <p id="load-status">Initializing B-type supergiant photosphere…</p>
   </div>
 </div>
 
 <div id="telemetry" aria-hidden="true">
   <div>TARGET <strong>WHL0137-LS</strong></div>
   <div>EPOCH <strong>t₀ + 0.9 GYR</strong></div>
-  <div>DIST <strong id="tel-dist">28.0 GLY</strong></div>
-  <div>MODEL <strong id="tel-model">B-STAR BINARY</strong></div>
+  <div>CLASS <strong id="tel-class">B-TYPE · 15,000 K</strong></div>
+  <div>VIEW <strong id="tel-view">LOCAL SYSTEM</strong></div>
+</div>
+
+<div id="annotations" aria-hidden="true">
+  <div class="callout" id="call-sun">
+    <span class="sun-dot"></span>
+    <span class="callout-tag">Our Sun · 1 R☉ (to scale)</span>
+  </div>
+  <div class="callout" id="call-planet">
+    <span class="callout-tag blue">Speculative World · b Centauri Analogue</span>
+  </div>
+  <div class="callout" id="call-jwst">
+    <span class="callout-tag blue">Earendel · &gt;4,000× Lensed on Critical Curve</span>
+  </div>
+  <div class="callout" id="call-arc">
+    <span class="callout-tag">Sunrise Arc (WHL0137-zD1)</span>
+  </div>
 </div>
 
 <header id="header">
   <div class="catalog-line">
     <span>WHL0137-LS</span><span class="sep">·</span>
-    <span>SUNRISE ARC</span><span class="sep">·</span>
+    <span>B-TYPE SUPERGIANT</span><span class="sep">·</span>
     <span>z ≈ 6.2</span><span class="sep">·</span>
     <span>28 BILLION LIGHT-YEARS</span>
   </div>
@@ -493,17 +514,18 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
   <button class="icon-btn" id="btn-hud" title="Toggle HUD (H)">Hide UI</button>
 </div>
 
-<div class="hint-line">Drag to orbit · Scroll to fly inside · WASD free flight · Space play/pause</div>
+<div class="hint-line">Drag to orbit · Scroll to zoom into photosphere · WASD free flight · Space play/pause</div>
 
-<nav id="dock" aria-label="Camera and flight controls">
+<nav id="dock" aria-label="Camera and observatory views">
   <button class="dock-btn primary active" id="btn-fly" aria-pressed="true">
-    <span id="fly-icon">❚❚</span> <span id="fly-label">Fly</span>
+    <span id="fly-icon">❚❚</span> <span id="fly-label">Fly In</span>
   </button>
   <div class="dock-sep" aria-hidden="true"></div>
-  <button class="dock-btn" data-view="approach">Approach</button>
-  <button class="dock-btn" data-view="cavity"><span class="hide-sm">Inner </span>Cavity</button>
-  <button class="dock-btn" data-view="companion">Core<span class="hide-sm"> &amp; Companion</span></button>
-  <button class="dock-btn" data-view="arc"><span class="hide-sm">Sunrise </span>Arc</button>
+  <button class="dock-btn" data-view="binary">Binary<span class="hide-sm"> Stars</span></button>
+  <button class="dock-btn" data-view="planet"><span class="hide-sm">Outer </span>World</button>
+  <button class="dock-btn" data-view="surface">Surface</button>
+  <button class="dock-btn" data-view="cluster">Cluster</button>
+  <button class="dock-btn" data-view="jwst">JWST</button>
 </nav>
 
 <aside class="drawer" id="drawer-controls" hidden aria-label="Observatory optics and model controls">
@@ -513,39 +535,45 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
   </div>
 
   <div class="ctrl-group">
-    <div class="ctrl-label"><span>Spectral Lens</span><span id="lbl-spectrum">Rest-Frame</span></div>
+    <div class="ctrl-label"><span>Spectral Exposure</span><span id="lbl-spectrum">True Visual</span></div>
     <div class="chip-grid" id="spectrum-grid">
-      <button class="chip active" data-spectrum="natural">Rest-Frame<small>O III cyan · Hα copper</small></button>
-      <button class="chip" data-spectrum="nircam">JWST NIRCam<small>Warm IR dust · gold</small></button>
-      <button class="chip" data-spectrum="restuv">Rest-UV Core<small>Ionizing B-star UV</small></button>
-      <button class="chip" data-spectrum="redshift">Observed z ≈ 6.2<small>12.9 Gyr redshifted</small></button>
+      <button class="chip active" data-spectrum="visual">True Visual<small>15,000 K blue-white</small></button>
+      <button class="chip" data-spectrum="nd">Solar ND Filter<small>Boiling photosphere</small></button>
+      <button class="chip" data-spectrum="uv">Extreme UV<small>Ionizing flux + wind</small></button>
+      <button class="chip" data-spectrum="redshift">Redshift z ≈ 6.2<small>As received at Earth</small></button>
     </div>
   </div>
 
   <div class="ctrl-group">
-    <div class="ctrl-label"><span>Astrophysical Model</span><span id="lbl-model">Binary Star</span></div>
+    <div class="ctrl-label"><span>Astrophysical Hypothesis</span><span id="lbl-model">B-Type Binary</span></div>
     <div class="chip-grid" id="model-grid">
-      <button class="chip active" data-model="binary">B-Type Binary<small>Welch / NIRCam fit</small></button>
-      <button class="chip" data-model="cluster">Compact Cluster<small>Pascale / NIRSpec 2025</small></button>
+      <button class="chip active" data-model="binary">B-Type Binary<small>Welch · NIRCam SED</small></button>
+      <button class="chip" data-model="cluster">Compact Cluster<small>Pascale · NIRSpec 2025</small></button>
     </div>
   </div>
 
   <div class="ctrl-group">
-    <div class="ctrl-label"><span>Flight Progress</span><span id="lbl-flight">0%</span></div>
-    <input type="range" id="rng-flight" min="0" max="1000" value="0" aria-label="Flight progress along approach trajectory">
-  </div>
-
-  <div class="ctrl-group">
-    <div class="ctrl-label"><span>Nebula Optical Depth</span><span id="lbl-density">1.00×</span></div>
-    <input type="range" id="rng-density" min="45" max="165" value="100" aria-label="Nebula optical depth">
-  </div>
-
-  <div class="ctrl-group">
-    <div class="ctrl-label"><span>Render Precision</span><span id="lbl-quality">Balanced</span></div>
-    <div class="chip-grid" id="quality-grid">
-      <button class="chip active" data-quality="balanced">Balanced<small>112 steps · smooth 60fps</small></button>
-      <button class="chip" data-quality="ultra">Observatory<small>148 steps · ultra detail</small></button>
+    <div class="ctrl-label"><span>Perspective</span><span id="lbl-persp">At Earendel</span></div>
+    <div class="chip-grid" id="persp-grid">
+      <button class="chip active" data-persp="local">At Earendel<small>Local 3D star system</small></button>
+      <button class="chip" data-persp="jwst">From Earth (JWST)<small>Lensed Sunrise Arc</small></button>
     </div>
+  </div>
+
+  <div class="ctrl-group">
+    <label class="toggle-row" style="margin-bottom:6px;">
+      <span>Speculative outer gas giant (b Centauri type)</span>
+      <input type="checkbox" id="chk-planet" checked>
+    </label>
+    <label class="toggle-row">
+      <span>Show our Sun to scale (1 R☉)</span>
+      <input type="checkbox" id="chk-sun">
+    </label>
+  </div>
+
+  <div class="ctrl-group">
+    <div class="ctrl-label"><span>Approach Flight</span><span id="lbl-flight">0%</span></div>
+    <input type="range" id="rng-flight" min="0" max="1000" value="0" aria-label="Approach flight progress">
   </div>
 
   <div class="ctrl-group">
@@ -555,12 +583,12 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
 
 <aside class="drawer" id="drawer-science" hidden aria-label="Scientific field notes for Earendel">
   <div class="drawer-head">
-    <h2>WHL0137-LS · Field Notes</h2>
+    <h2>WHL0137-LS · Real Data vs Model</h2>
     <button class="drawer-close" data-close="drawer-science" aria-label="Close field notes">×</button>
   </div>
 
   <div class="science-grid">
-    <div class="metric"><div class="k">Comoving Dist</div><div class="v">~28.0 Billion ly</div></div>
+    <div class="metric"><div class="k">Comoving Distance</div><div class="v">~28.0 Billion ly</div></div>
     <div class="metric"><div class="k">Lookback Time</div><div class="v">~12.9 Billion yr</div></div>
     <div class="metric"><div class="k">Redshift</div><div class="v">z ≈ 6.2 (5.9–6.2)</div></div>
     <div class="metric"><div class="k">Lensing Boost</div><div class="v">&gt; 4,000×</div></div>
@@ -569,10 +597,16 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
   </div>
 
   <div class="science-body">
-    <p><strong>What Earendel is:</strong> Discovered by Hubble in 2022 and observed by JWST NIRCam and NIRSpec, <strong>Earendel (WHL0137-LS)</strong> sits along the gravitationally lensed <strong>Sunrise Arc</strong> galaxy, magnified thousands of times by the foreground galaxy cluster WHL0137-08.</p>
-    <p><strong>A hot star from cosmic dawn:</strong> Its light left when the universe was under a billion years old. JWST photometry points to a fiercely hot, massive B-type star — possibly paired with a cooler, redder companion orbiting right beside it.</p>
-    <p><strong>Active science (2025 NIRSpec):</strong> Spectroscopic follow-up (Pascale et al.) showed Earendel’s continuum also fits a dense primordial star cluster, while the discovery team (Welch et al.) notes an individual or binary star remains viable. Switch <em>Optics → Astrophysical Model</em> to compare both.</p>
-    <p class="science-note"><strong>Visualization note:</strong> Even JWST sees Earendel as an unresolved pinpoint due to its extreme distance. This 3D volumetric view imagines flying up close to a massive early-universe B-type system carving an ionized cavity through its natal Sunrise Arc nebula, rendered in real-time WebGL2 radiative raymarching.</p>
+    <p><strong>What telescopes directly measured:</strong> Hubble (2022) and JWST NIRCam/NIRSpec (2023–2025) detect Earendel as an <strong>unresolved pinpoint</strong> (&lt;0.02 parsecs across) magnified over 4,000× along the <strong>Sunrise Arc</strong> galaxy by foreground cluster WHL0137-08. Tap <em>JWST From Earth</em> to see that real lensed view.</p>
+    <div class="science-divider">Closest Observed Real-World Twins</div>
+    <p><strong>Rigel (β Orionis · 860 ly):</strong> Our sky’s closest B8Ia blue supergiant (~12,100 K, ~120,000 L☉) — grounds Earendel’s blinding sapphire-white color and convective surface.</p>
+    <p><strong>P Cygni &amp; AG Carinae (~5,000–20,000 ly):</strong> Massive B-hypergiants &amp; Luminous Blue Variables (~15,000–18,000 K, 1–4 × 10⁶ L☉) sitting right near the <em>Eddington limit</em> — matching Earendel’s extreme luminosity, glowing radiative coronal plumes, and translucent outflow veils.</p>
+    <p><strong>Massive Colliding-Wind Binaries (e.g. WR 140, Eta Carinae):</strong> JWST NIRCam hints at a cooler, redder companion beside Earendel. Where a blazing B-star’s wind hits a cooler giant’s wind, physics carves a curved, luminous <strong>bow shock</strong> wrapping around the companion.</p>
+    <div class="science-divider">Could a Star Like Earendel Hold Planets?</div>
+    <p><strong>No Earth-like inner worlds:</strong> Earendel’s fierce UV radiation blasts away close-in gas and dust via <em>photoevaporation</em>, and 900 million years after the Big Bang the universe had very little iron or silicon to build rocky planets.</p>
+    <p><strong>The <em>b Centauri b</em> surprise (imaginative outer giant):</strong> In 2021, ESO’s Very Large Telescope directly imaged <strong>b Centauri b</strong> — an 11-Jupiter-mass gas giant orbiting a massive hot B-type binary 556 AU out! Formed directly by gravitational gas collapse (needing no rocky core), a similar newborn giant orbiting far out from Earendel would glow faintly with internal birth-heat on its night side, wear an electric-sapphire crescent day side, and trail a ghostly UV-stripped hydrogen tail. Tap <em>Outer World</em> to visit this speculative planet (or toggle it off in <em>Optics</em>).</p>
+    <div class="science-divider">Active Scientific Debate</div>
+    <p><strong>Binary Star vs Compact Cluster:</strong> JWST NIRSpec spectroscopy (Pascale et al. 2025) showed Earendel’s spectrum can also fit a dense infant cluster of primordial stars, while discoverer Brian Welch notes a massive star or binary remains viable. Switch models in <em>Optics</em>.</p>
   </div>
 </aside>
 
@@ -587,18 +621,15 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
   const query = new URLSearchParams(location.search);
   const stillMode = query.get('still') === '1';
   const stillTime = parseFloat(query.get('t') || '0.35');
-  const initialSpectrum = query.get('spectrum') || 'natural';
+  const initialSpectrum = query.get('spectrum') || 'visual';
   const initialModel = query.get('model') || 'binary';
+  const initialPersp = query.get('persp') || 'local';
   const initialView = query.get('view') || '';
   const cleanParam = query.get('clean') === '1';
 
   const gl = canvas.getContext('webgl2', {
-    antialias: false,
-    alpha: false,
-    depth: false,
-    stencil: false,
-    powerPreference: 'high-performance',
-    preserveDrawingBuffer: true
+    antialias: false, alpha: false, depth: false, stencil: false,
+    powerPreference: 'high-performance', preserveDrawingBuffer: true
   });
 
   if (!gl) {
@@ -607,118 +638,92 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
   }
 
   const isMobile = matchMedia('(pointer: coarse)').matches || Math.min(window.innerWidth, window.innerHeight) < 620;
+  const dbgExt = gl.getExtension('WEBGL_debug_renderer_info');
+  const glRenderer = dbgExt ? String(gl.getParameter(dbgExt.UNMASKED_RENDERER_WEBGL) || '') : '';
+  const isSoftware = /swiftshader|llvmpipe|software|basic render/i.test(glRenderer);
+
   const extFloat = gl.getExtension('EXT_color_buffer_float');
   const extHalf = gl.getExtension('EXT_color_buffer_half_float');
   let useHalfFloat = !!(extFloat || extHalf);
   const linearFloat = !!gl.getExtension('OES_texture_float_linear') || !!gl.getExtension('OES_texture_half_float_linear');
 
   // ---------------------------------------------------------------------------
-  // Spectral Palettes & Model Config (Table-driven domain state)
+  // Domain State & Scientific Filter Table
   // ---------------------------------------------------------------------------
   const SPECTRA = {
-    natural: {
-      label: 'Rest-Frame',
-      inner:  [0.06, 0.54, 1.00],  // Deep electric [O III] cerulean-sapphire cavity
-      shell:  [1.00, 0.88, 0.82],  // Crisp incandescent pearl-champagne shock lace
-      dust:   [1.00, 0.44, 0.08],  // Molten copper-gold ionized dust rims
-      outer:  [0.54, 0.16, 0.04],  // Rich burnt-sienna outer corona over pitch black
-      star:   [0.42, 0.78, 1.00],  // Hot 15,000K B-type electric sapphire-white star
-      comp:   [1.00, 0.48, 0.20],  // Cooler amber-red companion star
-      arc:    [1.00, 0.72, 0.38],  // Crisp distant Sunrise Arc golden-amber
-      spikeMode: 0.30
+    visual: {
+      label: 'True Visual',
+      // [exposure, glareMul, uvBoost, redshiftMix, ndContrast]
+      params: [1.05, 1.00, 0.00, 0.00, 0.00]
     },
-    nircam: {
-      label: 'JWST NIRCam',
-      inner:  [0.08, 0.56, 0.98],
-      shell:  [1.00, 0.82, 0.64],
-      dust:   [1.00, 0.46, 0.07],
-      outer:  [0.64, 0.18, 0.04],
-      star:   [0.58, 0.84, 1.00],
-      comp:   [1.00, 0.40, 0.14],
-      arc:    [1.00, 0.66, 0.28],
-      spikeMode: 1.0
+    nd: {
+      label: 'Solar ND Filter',
+      params: [0.82, 0.28, 0.00, 0.00, 1.00]
     },
-    restuv: {
-      label: 'Rest-UV Core',
-      inner:  [0.18, 0.62, 1.00],
-      shell:  [0.86, 0.90, 1.00],
-      dust:   [0.58, 0.32, 0.96],
-      outer:  [0.20, 0.10, 0.48],
-      star:   [0.46, 0.78, 1.00],
-      comp:   [0.95, 0.58, 0.48],
-      arc:    [0.58, 0.74, 1.00],
-      spikeMode: 0.2
+    uv: {
+      label: 'Extreme UV',
+      params: [1.12, 0.90, 1.00, 0.00, 0.35]
     },
     redshift: {
-      label: 'Observed z ≈ 6.2',
-      inner:  [0.92, 0.34, 0.10],
-      shell:  [1.00, 0.62, 0.26],
-      dust:   [0.78, 0.12, 0.04],
-      outer:  [0.34, 0.04, 0.03],
-      star:   [1.00, 0.50, 0.20],
-      comp:   [0.92, 0.18, 0.08],
-      arc:    [0.92, 0.28, 0.10],
-      spikeMode: 0.85
+      label: 'Redshift z ≈ 6.2',
+      params: [1.00, 0.95, 0.00, 1.00, 0.15]
     }
   };
 
   const VIEWS = {
-    approach:  { yaw: -0.22, pitch: 0.08, dist: 6.15, tx: 0.00, ty: -0.05, tz: 0.00 },
-    cavity:    { yaw:  0.14, pitch: 0.05, dist: 2.85, tx: 0.02, ty: -0.02, tz: 0.02 },
-    companion: { yaw: -0.06, pitch: 0.03, dist: 1.48, tx: 0.05, ty: -0.01, tz: 0.02 },
-    arc:       { yaw:  0.48, pitch: 0.14, dist: 6.75, tx: -0.06, ty: 0.00, tz: 0.00 }
+    binary:  { yaw: -0.28, pitch: 0.14, dist: 5.20, tx:  0.22, ty: -0.02, tz: 0.00, persp: 'local', model: 'binary' },
+    planet:  { yaw: -0.52, pitch: 0.11, dist: 1.52, tx: -1.52, ty: -0.26, tz: 2.02, persp: 'local', model: 'binary', focusPlanet: true },
+    surface: { yaw:  0.12, pitch: 0.06, dist: 2.05, tx: -0.14, ty: -0.02, tz: 0.00, persp: 'local', model: 'binary' },
+    cluster: { yaw: -0.22, pitch: 0.12, dist: 4.90, tx:  0.00, ty:  0.00, tz: 0.00, persp: 'local', model: 'cluster' },
+    jwst:    { yaw:  0.00, pitch: 0.00, dist: 5.50, tx:  0.00, ty:  0.00, tz: 0.00, persp: 'jwst',  model: 'binary' }
   };
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const state = {
-    spectrum: SPECTRA[initialSpectrum] ? initialSpectrum : 'natural',
+    spectrum: SPECTRA[initialSpectrum] ? initialSpectrum : 'visual',
     model: initialModel === 'cluster' ? 'cluster' : 'binary',
-    quality: 'balanced',
-    densityScale: 1.0,
-    flying: !stillMode && !reducedMotion && !initialView,
-    flyT: stillMode ? Math.max(0, Math.min(1, stillTime)) : 0.02,
-    time: stillMode ? stillTime * 18.0 : 0.0,
-    // Camera spherical + target (smoothed)
-    yaw: -0.22, pitch: 0.08, dist: 6.15,
-    tx: 0.0, ty: -0.05, tz: 0.0,
-    tYaw: -0.22, tPitch: 0.08, tDist: 6.15,
-    ttx: 0.0, tty: -0.05, ttz: 0.0,
-    // Manual drag & keys
-    dragging: false, lastX: 0, lastY: 0,
-    pinchDist: 0,
+    persp: initialPersp === 'jwst' ? 'jwst' : 'local',
+    showSun: false,
+    showPlanet: true,
+    focusPlanet: false,
+    flying: !stillMode && !reducedMotion && !initialView && initialPersp !== 'jwst',
+    flyT: stillMode ? Math.max(0, Math.min(1, stillTime)) : 0.05,
+    time: stillMode ? stillTime * 22.0 : 0.0,
+    yaw: -0.38, pitch: 0.15, dist: 6.10,
+    tx: -0.10, ty: -0.05, tz: 0.25,
+    tYaw: -0.38, tPitch: 0.15, tDist: 6.10,
+    ttx: -0.10, tty: -0.05, ttz: 0.25,
+    dragging: false, lastX: 0, lastY: 0, pinchDist: 0,
     keys: new Set(),
     hudHidden: cleanParam,
-    // Adaptive resolution
     resScale: 1.0,
     smoothDt: 16.6,
-    frameCount: 0,
-    glErrors: 0
+    frameCount: 0
   };
+
+  function evalFlightPath(u) {
+    // Cinematic approach: sweep past the speculative ringed outer gas giant overlooking Earendel -> glide across the binary pair -> approach Earendel's boiling sapphire surface
+    const s = u * u * (3.0 - 2.0 * u);
+    const dist = 6.25 * Math.pow(0.34, Math.pow(u, 0.90));
+    const yaw = -0.44 + 0.64 * s + 0.06 * Math.sin(u * Math.PI * 1.4);
+    const pitch = 0.14 - 0.08 * s + 0.03 * Math.sin(u * Math.PI * 2.0);
+    const tx = -0.22 * (1.0 - s) + 0.16 * Math.sin(u * Math.PI);
+    const ty = -0.08 * (1.0 - s);
+    const tz = 0.35 * (1.0 - s);
+    return { yaw, pitch, dist, tx, ty, tz };
+  }
 
   if (initialView && VIEWS[initialView]) {
     const v = VIEWS[initialView];
+    state.model = v.model;
+    state.persp = v.persp;
     Object.assign(state, {
       yaw: v.yaw, pitch: v.pitch, dist: v.dist, tx: v.tx, ty: v.ty, tz: v.tz,
       tYaw: v.yaw, tPitch: v.pitch, tDist: v.dist, ttx: v.tx, tty: v.ty, ttz: v.tz,
       flying: false
     });
-  }
-
-  // Smooth fly-through trajectory: majestic deep-space establishing view -> glide straight into Earendel's ionized heart
-  function evalFlightPath(u) {
-    const s = u * u * (3.0 - 2.0 * u);
-    // Exponential zoom from dist 6.25 (framed jewel in dark space) -> 2.75 (passing crinkled gold/ivory wall) -> 1.40 (clear sapphire core)
-    const dist = 6.25 * Math.pow(0.224, Math.pow(u, 0.96));
-    const yaw = -0.24 + 0.42 * s + 0.07 * Math.sin(u * Math.PI * 1.3);
-    const pitch = 0.10 - 0.09 * s + 0.03 * Math.sin(u * Math.PI * 1.8);
-    const tx = 0.03 * Math.sin(u * Math.PI);
-    const ty = -0.06 + 0.04 * s;
-    const tz = 0.02 * Math.sin(u * Math.PI * 1.4);
-    return { yaw, pitch, dist, tx, ty, tz };
-  }
-
-  if (stillMode && !initialView) {
+  } else if (stillMode) {
     const p = evalFlightPath(state.flyT);
     Object.assign(state, {
       yaw: p.yaw, pitch: p.pitch, dist: p.dist, tx: p.tx, ty: p.ty, tz: p.tz,
@@ -735,7 +740,7 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
     gl.compileShader(sh);
     if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
       const log = gl.getShaderInfoLog(sh);
-      console.error('Shader compile error:', log, src);
+      console.error('Shader compile error:', log);
       throw new Error('Shader compile failed: ' + log);
     }
     return sh;
@@ -764,9 +769,9 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
   }`;
 
   // ---------------------------------------------------------------------------
-  // 3D Tileable Volumetric Noise & Curl Field Precomputation (Runs once on GPU)
+  // 3D Tileable Stellar Photosphere & Plasma Turbulence Volume (Bakes in ~1ms!)
   // ---------------------------------------------------------------------------
-  const NOISE_BAKE_FS = `#version 300 es
+  const PLASMA_BAKE_FS = `#version 300 es
   precision highp float;
   in vec2 vUv;
   uniform float uSlice;
@@ -777,7 +782,6 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
     p += dot(p, p.yxz + 33.33);
     return fract((p.xxy + p.yxx) * p.zyx);
   }
-
   float hash31(vec3 p) {
     p = fract(p * 0.1031);
     p += dot(p, p.zyx + 31.32);
@@ -788,7 +792,6 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
     vec3 i = floor(p);
     vec3 f = fract(p);
     vec3 u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
-
     float n000 = hash31(mod(i + vec3(0,0,0), period));
     float n100 = hash31(mod(i + vec3(1,0,0), period));
     float n010 = hash31(mod(i + vec3(0,1,0), period));
@@ -797,117 +800,73 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
     float n101 = hash31(mod(i + vec3(1,0,1), period));
     float n011 = hash31(mod(i + vec3(0,1,1), period));
     float n111 = hash31(mod(i + vec3(1,1,1), period));
-
-    float nx00 = mix(n000, n100, u.x);
-    float nx10 = mix(n010, n110, u.x);
-    float nx01 = mix(n001, n101, u.x);
-    float nx11 = mix(n011, n111, u.x);
-    float nxy0 = mix(nx00, nx10, u.y);
-    float nxy1 = mix(nx01, nx11, u.y);
-    return mix(nxy0, nxy1, u.z);
+    return mix(
+      mix(mix(n000, n100, u.x), mix(n010, n110, u.x), u.y),
+      mix(mix(n001, n101, u.x), mix(n011, n111, u.x), u.y),
+      u.z
+    );
   }
 
-  float fbmTile(vec3 p, float basePeriod) {
-    float sum = 0.0;
-    float amp = 0.52;
-    float freq = basePeriod;
+  float fbmTile(vec3 p, float base) {
+    float s = 0.0, a = 0.52, f = base;
     for (int i = 0; i < 4; i++) {
-      sum += amp * tileNoise(p * freq, freq);
-      freq *= 2.0;
-      amp *= 0.5;
+      s += a * tileNoise(p * f, f);
+      f *= 2.0; a *= 0.5;
     }
-    return sum;
-  }
-
-  float ridgedTile(vec3 p, float basePeriod) {
-    float sum = 0.0;
-    float amp = 0.56;
-    float freq = basePeriod;
-    float weight = 1.0;
-    for (int i = 0; i < 4; i++) {
-      float n = tileNoise(p * freq + vec3(1.7, 3.1, 2.3), freq);
-      float r = 1.0 - abs(n * 2.0 - 1.0);
-      r = r * r * weight;
-      weight = clamp(r * 1.85, 0.15, 1.0);
-      sum += r * amp;
-      freq *= 2.0;
-      amp *= 0.52;
-    }
-    return clamp(sum * 1.12, 0.0, 1.0);
+    return s;
   }
 
   float worleyFast(vec3 p, float period) {
     vec3 x = p * period;
     vec3 id = floor(x);
     vec3 f = fract(x);
-    float minD = 2.0;
+    float d1 = 2.0;
     for (int z = 0; z <= 1; z++) {
       for (int y = 0; y <= 1; y++) {
         for (int xx = 0; xx <= 1; xx++) {
           vec3 off = vec3(float(xx), float(y), float(z));
-          vec3 cell = mod(id + off, period);
-          vec3 rnd = hash33(cell) * 0.72 + 0.14;
+          vec3 rnd = hash33(mod(id + off, period)) * 0.72 + 0.14;
           vec3 diff = off + rnd - f;
-          minD = min(minD, dot(diff, diff));
+          d1 = min(d1, dot(diff, diff));
         }
       }
     }
-    return clamp(1.0 - sqrt(minD), 0.0, 1.0);
+    return clamp(1.0 - sqrt(d1), 0.0, 1.0);
+  }
+
+  float ridgedTile(vec3 p, float base) {
+    float s = 0.0, a = 0.56, f = base, w = 1.0;
+    for (int i = 0; i < 4; i++) {
+      float n = tileNoise(p * f + vec3(1.3, 2.7, 4.1), f);
+      float r = 1.0 - abs(n * 2.0 - 1.0);
+      r = r * r * w;
+      w = clamp(r * 1.8, 0.2, 1.0);
+      s += r * a;
+      f *= 2.0; a *= 0.52;
+    }
+    return clamp(s * 1.1, 0.0, 1.0);
   }
 
   void main() {
     vec3 p = vec3(vUv, uSlice);
-    float r_fbm = fbmTile(p, 5.0);
-    float g_ridge = ridgedTile(p, 6.0);
-    float b_worley = worleyFast(p, 7.0);
-    float a_fine = 0.62 * ridgedTile(p + vec3(0.19, 0.61, 0.43), 10.0) + 0.38 * tileNoise(p * 20.0, 20.0);
-    fragColor = vec4(r_fbm, g_ridge, b_worley, a_fine);
-  }`;
-
-  const CURL_BAKE_FS = `#version 300 es
-  precision highp float;
-  in vec2 vUv;
-  uniform float uSlice;
-  out vec4 fragColor;
-
-  // Multi-octave tileable 3D curl field (includes fine turbulent crinkles, compiles in <40ms on D3D11)
-  vec3 pot(vec3 p) {
-    vec3 a = p * 6.2831853;
-    vec3 s1 = sin(a * 2.0 + vec3(0.4, 1.9, 3.7));
-    vec3 c1 = cos(a.yzx * 2.0 + vec3(2.1, 0.8, 4.5));
-    vec3 s2 = sin(a * 4.0 + c1 * 1.35 + vec3(1.3, 4.2, 0.6));
-    vec3 c2 = cos(a.zxy * 5.0 + s1 * 1.15 + vec3(3.2, 1.1, 2.7));
-    vec3 s3 = sin(a * 9.0 + c2 * 1.25 + vec3(2.8, 0.5, 4.1));
-    return s1 * 0.46 + c1 * 0.36 + s2 * 0.26 + c2 * 0.20 + s3 * 0.14;
-  }
-
-  void main() {
-    vec3 p = vec3(vUv, uSlice);
-    float e = 1.0 / 48.0;
-    vec3 dx = (pot(p + vec3(e,0,0)) - pot(p - vec3(e,0,0))) / (2.0 * e);
-    vec3 dy = (pot(p + vec3(0,e,0)) - pot(p - vec3(0,e,0))) / (2.0 * e);
-    vec3 dz = (pot(p + vec3(0,0,e)) - pot(p - vec3(0,0,e))) / (2.0 * e);
-    vec3 curl = vec3(dy.z - dz.y, dz.x - dx.z, dx.y - dy.x);
-    curl = clamp(curl * 0.072, -1.0, 1.0);
-    vec3 q = p * 6.2831853;
-    float clump = 0.5 + 0.26 * sin(q.x * 3.0 + cos(q.y * 5.0)) * cos(q.z * 4.0 + sin(q.x * 3.0))
-                      + 0.24 * sin(q.y * 7.0 - q.z * 6.0 + cos(q.x * 7.0));
-    fragColor = vec4(curl * 0.5 + 0.5, clamp(clump, 0.0, 1.0));
+    float macroConv = fbmTile(p, 5.0);
+    float granCells = worleyFast(p, 8.0);
+    float microBoil = 0.55 * fbmTile(p + vec3(0.31, 0.17, 0.43), 10.0) + 0.45 * worleyFast(p + vec3(0.2), 14.0);
+    float windRidge = ridgedTile(p, 6.0);
+    fragColor = vec4(macroConv, granCells, microBoil, windRidge);
   }`;
 
   // ---------------------------------------------------------------------------
-  // Main Volumetric Raymarching Shader — Earendel (WHL0137-LS)
+  // Main Astrophysical 3D Star System Shader (Zero Fake Nebula!)
   // ---------------------------------------------------------------------------
-  const RAYMARCH_FS = `#version 300 es
+  const STAR_SCENE_FS = `#version 300 es
   precision highp float;
   precision highp sampler3D;
 
   in vec2 vUv;
   out vec4 fragColor;
 
-  uniform sampler3D uNoiseVol;
-  uniform sampler3D uCurlVol;
-
+  uniform sampler3D uPlasmaVol;
   uniform vec2  uRes;
   uniform float uTime;
   uniform vec3  uCamPos;
@@ -915,29 +874,23 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
   uniform vec3  uCamUp;
   uniform vec3  uCamFwd;
   uniform float uFovScale;
-  uniform int   uSteps;
-  uniform float uDensityScale;
   uniform int   uClusterMode;
-
-  // Spectral lens uniforms
-  uniform vec3  uColInner;
-  uniform vec3  uColShell;
-  uniform vec3  uColDust;
-  uniform vec3  uColOuter;
-  uniform vec3  uColStar;
-  uniform vec3  uColComp;
-  uniform vec3  uColArc;
-  uniform float uSpikeMode;
+  uniform int   uJwstMode;
+  uniform int   uShowPlanet;
+  uniform vec3  uCompPos;
+  uniform vec3  uPlanetPos;
+  uniform float uExposure;
+  uniform float uGlareMul;
+  uniform float uUvBoost;
+  uniform float uRedshiftMix;
+  uniform float uNdContrast;
+  uniform int   uWindSteps;
 
   const float PI = 3.14159265359;
-  const vec3 STAR_POS = vec3(0.01, -0.05, 0.00);
-  const vec3 COMP_POS = vec3(0.145, 0.045, 0.075);
-
-  float hash12(vec2 p) {
-    vec3 p3 = fract(vec3(p.xyx) * 0.1031);
-    p3 += dot(p3, p3.yzx + 33.33);
-    return fract((p3.x + p3.y) * p3.z);
-  }
+  const vec3  PRIM_POS = vec3(-0.22, 0.00, 0.00);
+  const float PRIM_RAD = 0.84;
+  const float COMP_RAD = 0.23;
+  const float PLANET_RAD = 0.21;
 
   vec3 hash33(vec3 p3) {
     p3 = fract(p3 * vec3(0.1031, 0.1030, 0.0973));
@@ -954,385 +907,671 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
     return mat2(c, -s, s, c);
   }
 
-  // Transform world coordinate into tilted, organically asymmetric nebula frame
-  vec3 toNebulaLocal(vec3 p) {
-    vec3 q = p;
-    q.xy = rot2(0.52) * q.xy;
-    q.xz = rot2(-0.18) * q.xz;
-    // Gently elongated tilted cosmic shell (matching natural asymmetric wind-blown cavity)
-    q.x *= 1.18;
-    q.y *= 0.82;
-    q.z *= 1.10;
-    return q;
+  // Smooth C-infinity continuous Planckian blackbody color (3,000K -> 28,000K, zero discontinuity!)
+  vec3 blackbodyColor(float k) {
+    float t = clamp((k - 3200.0) / (24000.0 - 3200.0), 0.0, 1.0);
+    // Physically grounded Kelvin chromaticity curve:
+    // 3,500K deep amber-orange -> 5,800K warm cream-gold -> 9,000K pure white -> 15,000K electric sapphire-white -> 24,000K vivid blue-white
+    vec3 c3500  = vec3(1.00, 0.44, 0.12);
+    vec3 c5800  = vec3(1.00, 0.80, 0.52);
+    vec3 c9500  = vec3(0.88, 0.94, 1.00);
+    vec3 c15000 = vec3(0.46, 0.74, 1.00);
+    vec3 c24000 = vec3(0.30, 0.62, 1.00);
+    if (t < 0.14) return mix(c3500, c5800, smoothstep(0.0, 0.14, t));
+    if (t < 0.34) return mix(c5800, c9500, smoothstep(0.14, 0.34, t));
+    if (t < 0.62) return mix(c9500, c15000, smoothstep(0.34, 0.62, t));
+    return mix(c15000, c24000, smoothstep(0.62, 1.0, t));
   }
 
-  // High-contrast hollow JWST-style volumetric nebula structure
-  // Returns: x = lacy shock-front shell filaments, y = dense dark absorbing dust knots,
-  //          z = translucent sapphire-cyan ionized interior gas, w = feathery outer copper veil
-  vec4 evaluateVolume(vec3 p, out float ridgeSharp, out float innerWarmth) {
-    vec3 q = toNebulaLocal(p);
-    float r = length(q);
+  // Apply spectral observatory filter (True Visual / Solar ND / Extreme UV / Redshift z~6.2)
+  vec3 applySpectrum(vec3 col, float isHot) {
+    // Extreme UV shifts hot blue light toward luminous electric indigo-violet + cyan
+    vec3 uvCol = vec3(col.b * 0.56 + col.r * 0.14, col.g * 0.78 + col.b * 0.20, col.b * 1.28);
+    col = mix(col, uvCol, uUvBoost);
 
-    if (r > 2.48) {
-      ridgeSharp = 0.0;
-      innerWarmth = 0.0;
-      return vec4(0.0);
+    // Observed z ≈ 6.2 stretches rest-frame UV/blue by (1 + z) = 7.2x into near-infrared (rendered warm crimson-amber)
+    float l = dot(col, vec3(0.24, 0.56, 0.20));
+    vec3 zCol = vec3(l * 1.25 + col.b * 0.35, l * 0.42 + col.g * 0.16, l * 0.10 + col.r * 0.06);
+    col = mix(col, zCol * (0.82 + 0.22 * isHot), uRedshiftMix);
+    return col;
+  }
+
+  // Ray-sphere intersection (returns vec2(tNear, tFar), tFar < 0 if miss)
+  vec2 hitSphere(vec3 ro, vec3 rd, vec3 center, float rad) {
+    vec3 oc = ro - center;
+    float b = dot(oc, rd);
+    float c = dot(oc, oc) - rad * rad;
+    float h = b * b - c;
+    if (h < 0.0) return vec2(-1.0);
+    h = sqrt(h);
+    return vec2(-b - h, -b + h);
+  }
+
+  // ---------------------------------------------------------------------------
+  // True 3D Resolved Star Photosphere (Rich 3D Spherical Convection + Physical Limb Darkening)
+  // ---------------------------------------------------------------------------
+  vec3 shadePhotosphere(vec3 surfNormal, vec3 viewDir, float baseTempK, float rotRate, float cellScale, float isHotBStar, vec3 irradDir, vec3 irradCol) {
+    // Rotate sphere gently around tilted stellar spin axis
+    vec3 p = surfNormal;
+    p.xz = rot2(uTime * rotRate) * p.xz;
+    p.xy = rot2(0.24) * p.xy;
+
+    // Multi-scale turbulent hydrodynamic supergiant convection (zero UV seams!)
+    float boilT = uTime * 0.028;
+    vec3 q1 = p * (cellScale * 0.48) + vec3(boilT * 0.20, -boilT * 0.14, boilT * 0.16);
+    vec4 n1 = texture(uPlasmaVol, q1);
+    vec3 warp = (n1.rgb - 0.5) * 0.42;
+    vec4 n2 = texture(uPlasmaVol, p * (cellScale * 1.12) + warp - vec3(boilT * 0.24, boilT * 0.18, 0.0));
+    vec4 n3 = texture(uPlasmaVol, p * (cellScale * 2.45) + warp * 0.65 + vec3(0.0, boilT * 0.32, -boilT * 0.22));
+
+    // Distinct bright convective upwellings vs cooler deeper intergranular lanes!
+    float superPlume = n1.r * 0.50 + n2.r * 0.50;
+    float cells      = smoothstep(0.22, 0.86, n2.g * 0.58 + n3.b * 0.42);
+    float veins      = pow(clamp(n2.a * 0.55 + n3.a * 0.45, 0.0, 1.0), 2.2);
+    float pattern    = clamp(superPlume * 0.48 + cells * 0.52, 0.0, 1.0);
+    // Sharpen convection contrast cleanly so boiling plasma reads with photographic depth!
+    float contrast   = mix(1.0, 1.55, uNdContrast);
+    float boil       = clamp(0.5 + (pattern - 0.5) * (1.55 * contrast), 0.0, 1.0);
+    float flares     = pow(clamp(n1.a * 0.45 + veins * 0.65, 0.0, 1.0), 2.8) * 0.55;
+
+    // Physical limb darkening: mu = cos(theta) = dot(N, V)
+    float mu = clamp(dot(surfNormal, viewDir), 0.0, 1.0);
+    // Rich 3D spherical limb-darkening falloff (strong enough to look unmistakably 3D & incandescent!)
+    float u1 = mix(0.62, 0.46, isHotBStar);
+    float u2 = mix(0.28, 0.24, isHotBStar);
+    float limb = clamp(1.0 - u1 * (1.0 - mu) - u2 * (1.0 - mu) * (1.0 - mu), 0.14, 1.0);
+
+    // Rich physically anchored temperature-to-color palette (NEVER clips to flat grey-white!)
+    vec3 deepLane, midPlasma, hotCrest, limbEdge;
+    if (isHotBStar > 0.5) {
+      // 15,000 K metal-poor B-type supergiant: cobalt-sapphire cooler lanes -> vibrant azure -> diamond-white hot cores!
+      deepLane  = vec3(0.11, 0.34, 0.82);
+      midPlasma = vec3(0.38, 0.72, 1.00);
+      hotCrest  = vec3(0.88, 0.96, 1.06);
+      limbEdge  = vec3(0.08, 0.32, 0.86);
+    } else {
+      // ~5,200-6,500 K cooler evolved companion: rich burnt-amber lanes -> warm honey-gold -> luminous cream crests!
+      deepLane  = vec3(0.62, 0.18, 0.04);
+      midPlasma = vec3(1.00, 0.52, 0.16);
+      hotCrest  = vec3(1.05, 0.88, 0.58);
+      limbEdge  = vec3(0.48, 0.14, 0.03);
     }
 
-    vec3 drift = vec3(0.0014, -0.0009, 0.0011) * uTime;
+    vec3 surfCol = mix(deepLane, midPlasma, smoothstep(0.08, 0.64, boil));
+    surfCol = mix(surfCol, hotCrest, smoothstep(0.56, 0.98, boil + flares * 0.45));
+    // Cool & saturate cleanly toward the grazing spherical horizon (authentic stellar atmospheric depth!)
+    surfCol = mix(limbEdge, surfCol, pow(mu, 0.56));
 
-    // 2-stage turbulent curl advection (moderate amplitude -> crisp crinkles, never smeared brushstrokes!)
-    vec4 c1 = texture(uCurlVol, q * 0.30 + drift * 0.4);
-    vec3 curl1 = (c1.rgb * 2.0 - 1.0);
-    vec3 w1 = q + curl1 * (0.24 + 0.12 * smoothstep(0.6, 1.8, r));
+    // Calibrated HDR intensity: bright radiant center, rich luminous granulation, zero washed-out white ball!
+    float lumScale = mix(1.08, 0.86, uNdContrast);
+    vec3 outCol = surfCol * limb * (0.58 + 0.88 * boil + flares * 0.75) * lumScale;
 
-    vec4 c2 = texture(uCurlVol, w1 * 0.88 - drift * 0.6 + vec3(0.23, 0.41, 0.13));
-    vec3 curl2 = (c2.rgb * 2.0 - 1.0);
-    vec3 w2 = w1 + curl2 * 0.11;
+    // Razor-thin glowing chromospheric/electron-scattering edge rim right along the limb
+    float rim = pow(1.0 - mu, 4.2);
+    vec3 rimCol = isHotBStar > 0.5 ? vec3(0.42, 0.80, 1.15) : vec3(1.00, 0.62, 0.24);
+    outCol += rimCol * rim * mix(0.68, 0.34, uNdContrast);
 
-    // 3-octave hardware trilinear 3D texture reads: macro folds + crisp cellular lace + silky micro detail
-    vec4 nMacro = texture(uNoiseVol, w1 * 0.34 + vec3(0.11, 0.05, 0.27));
-    vec4 nMid   = texture(uNoiseVol, w2 * 0.86 + vec3(0.43, 0.19, 0.07));
-    vec4 nMicro = texture(uNoiseVol, (w2 + curl2 * 0.04) * 1.72 + vec3(0.71, 0.33, 0.59));
+    // Real binary radiative irradiation: Earendel's fierce blue UV gently lights the facing hemisphere of the companion!
+    float irrad = max(0.0, dot(surfNormal, irradDir));
+    outCol += irradCol * pow(irrad, 1.8) * (0.28 + 0.72 * pow(1.0 - mu, 1.8));
 
-    float fbm    = nMacro.r * 0.44 + nMid.r * 0.38 + nMicro.r * 0.18;
-    float ridge  = nMacro.g * 0.26 + nMid.g * 0.46 + nMicro.g * 0.28;
-    float worley = nMacro.b * 0.46 + nMid.b * 0.38 + nMicro.b * 0.16;
-    float lace   = nMid.a * 0.52 + nMicro.a * 0.48;
-
-    // Bubbly scalloped cellular walls (creates crisp Webb shock-front arcs without grain)
-    float cellWall = pow(1.0 - abs(nMid.b * 2.0 - 1.0), 2.1) * 0.68
-                   + pow(1.0 - abs(nMicro.b * 2.0 - 1.0), 2.0) * 0.32;
-
-    // Asymmetric organic shell radius (sculpted tilted heart/ovoid + crinkly outer edge)
-    float asym = 0.24 * (nMacro.r - 0.5) + 0.13 * (nMid.r - 0.5)
-               + 0.12 * sin(q.y * 2.2 - q.x * 1.5) - 0.07 * q.x * q.y;
-    float rShell = length(w1 * vec3(1.0, 0.94, 1.06)) + asym;
-
-    // Wide open inner viewport: parts the front shell open to reveal the electric sapphire cavity & dark bay!
-    vec3 pStar = p - STAR_POS;
-    float rStar = length(pStar);
-    float coreVoid = smoothstep(0.18, 0.62, rStar);
-    float polarOpen = smoothstep(0.48, 0.98, length(q.xy - vec2(0.06, -0.02)) / max(0.42, 1.0 - 0.18 * abs(q.z)));
-    // Deep velvety black inner bay upper-right (lets background stars shine straight through!)
-    float darkBay = smoothstep(0.22, 0.72, length(q - vec3(0.30, 0.24, 0.02)));
-
-    // Silky sharp filament structure with clean dark gaps between webs
-    float sharpVein = pow(clamp(ridge * 0.54 + lace * 0.36 + cellWall * 0.34, 0.0, 1.0), 2.55);
-    float fineWeb   = smoothstep(0.40, 0.85, fbm * 0.44 + worley * 0.54 + cellWall * 0.22) * (0.06 + 1.85 * sharpVein);
-
-    // 1. Hollow inner sapphire-cyan ionized chamber (luminous electric cerulean pooling around Earendel!)
-    float innerWall = exp(-pow((rShell - 0.68) / 0.34, 2.0)) * coreVoid * mix(0.06, 1.0, darkBay);
-    float innerMist = exp(-pow(rShell / 0.82, 2.0)) * coreVoid * mix(0.05, 1.0, darkBay) * smoothstep(0.36, 0.84, fbm * 0.55 + worley * 0.55) * 0.46;
-    float innerGas  = (innerWall * smoothstep(0.30, 0.82, fbm * 0.5 + worley * 0.55) * (0.42 + 1.05 * sharpVein) + innerMist) * 1.28;
-
-    // 2. Crisp crinkled shock rim framing the blue cavity (pearl-ivory & warm champagne)
-    float rim1 = exp(-pow((rShell - 1.04) / 0.16, 2.0));
-    float rim2 = exp(-pow((rShell - 1.26) / 0.19, 2.0)) * 0.62;
-    float rim3 = exp(-pow((rShell - 0.86) / 0.13, 2.0)) * 0.36;
-    float frontGate = mix(0.04, 1.0, polarOpen);
-    float shellDens = (rim1 + rim2 + rim3) * frontGate * mix(0.14, 1.0, darkBay) * fineWeb * 1.42;
-
-    // Delicate inner filament arch sweeping across left cavity rim
-    float archD = length(q - vec3(-0.34, -0.14, 0.24) + curl2 * 0.08);
-    float arch  = exp(-archD * archD * 7.8) * pow(clamp(ridge * 0.62 + lace * 0.44 + cellWall * 0.24, 0.0, 1.0), 2.3);
-    shellDens += arch * 0.88;
-
-    // 3. Dramatic dark absorbing dust globules/pillars (velvety chocolate-black silhouettes + molten-gold rims!)
-    float k1 = exp(-pow(length(q - vec3(-0.46, -0.06, 0.38) + curl2 * 0.06) / 0.28, 2.0)) * 2.55;
-    float k2 = exp(-pow(length(q - vec3(-0.28, -0.46, 0.40) + curl2 * 0.06) / 0.24, 2.0)) * 1.55;
-    float k3 = exp(-pow(length(q - vec3(0.46, 0.46, 0.22) + curl2 * 0.06) / 0.24, 2.0)) * 1.10;
-    float k4 = exp(-pow(length(q - vec3(-0.74, 0.34, -0.04) + curl2 * 0.06) / 0.30, 2.0)) * 0.95;
-    float rimKnots = exp(-pow((rShell - 1.10) / 0.15, 2.0)) * frontGate * 0.50;
-    float clumpMask = pow(smoothstep(0.42, 0.84, worley * 0.58 + nMid.g * 0.36 + nMicro.a * 0.24), 1.75);
-    float dustDens = (k1 + k2 + k3 + k4 + rimKnots) * clumpMask * 1.85;
-
-    // 4. Feathery outer burnt-copper ionization tendrils fading cleanly into pitch-black space
-    float outerEnv = exp(-pow((rShell - 1.56) / 0.40, 2.0)) * smoothstep(2.38, 1.22, r);
-    float outerWisps = pow(clamp(nMacro.g * 0.38 + nMid.g * 0.44 + nMicro.a * 0.34 + cellWall * 0.20, 0.0, 1.0), 2.5);
-    float outerDens = outerEnv * smoothstep(0.40, 0.85, fbm * 0.58 + worley * 0.46) * (0.14 + 1.85 * outerWisps) * 0.82;
-
-    ridgeSharp = clamp(sharpVein * 1.45 + cellWall * 0.48, 0.0, 1.55);
-    innerWarmth = smoothstep(0.86, 1.36, rShell);
-    return vec4(shellDens, dustDens, innerGas, outerDens) * uDensityScale;
+    return applySpectrum(outCol, isHotBStar);
   }
 
-  // Fast 1-tap extinction sample toward Earendel for golden rim-lighting & deep dust silhouettes
-  float fastDustSample(vec3 p) {
-    vec3 q = toNebulaLocal(p);
-    float r = length(q);
-    if (r > 2.2) return 0.0;
-    vec4 n = texture(uNoiseVol, q * 0.55 + vec3(0.11, 0.05, 0.27));
-    float shell = exp(-pow((r - 1.04) / 0.20, 2.0)) * (0.35 + 0.85 * n.g);
-    float k1 = exp(-pow(length(q - vec3(-0.46, -0.06, 0.34)) / 0.32, 2.0)) * 2.1;
-    float k2 = exp(-pow(length(q - vec3(-0.26, -0.44, 0.42)) / 0.28, 2.0)) * 1.3;
-    float k3 = exp(-pow(length(q - vec3(0.42, 0.44, 0.24)) / 0.30, 2.0)) * 1.0;
-    float dust = (k1 + k2 + k3 + shell * 0.45) * smoothstep(0.34, 0.84, n.b * 0.62 + n.g * 0.45);
-    return (shell * 0.42 + dust * 2.50) * uDensityScale;
+  // ---------------------------------------------------------------------------
+  // Grounded Artistic Radiative Corona, Eddington Wind Plumes & Equatorial B[e] Veil
+  // Based on Rigel / P Cygni / rapid-rotator metal-poor B-supergiant physics!
+  // ---------------------------------------------------------------------------
+  vec3 renderStellarWind(vec3 ro, vec3 rd, vec3 center, float starRad, float isHotBStar, float tStop, float strength) {
+    float outerR = starRad * (isHotBStar > 0.5 ? 3.25 : 2.35);
+    vec2 hit = hitSphere(ro, rd, center, outerR);
+    if (hit.y < 0.0) return vec3(0.0);
+
+    float tNear = max(0.02, hit.x);
+    float tFar  = min(hit.y, tStop);
+    if (tFar <= tNear) return vec3(0.0);
+
+    int N = uWindSteps;
+    float ds = (tFar - tNear) / float(N);
+    float t = tNear + ds * ign(gl_FragCoord.xy) * 0.55;
+
+    vec3 coreCol  = isHotBStar > 0.5 ? vec3(0.55, 0.86, 1.00) : vec3(1.00, 0.72, 0.36);
+    vec3 outerCol = isHotBStar > 0.5 ? vec3(0.14, 0.44, 0.96) : vec3(0.92, 0.34, 0.08);
+    coreCol  = applySpectrum(coreCol, isHotBStar);
+    outerCol = applySpectrum(outerCol, isHotBStar);
+
+    vec3 accum = vec3(0.0);
+    for (int i = 0; i < N; i++) {
+      vec3 p = (ro + rd * t) - center;
+      float r = length(p);
+      float alt = max(0.0, (r - starRad) / starRad);
+
+    // 1. Inner radiative coronal glow & silky Eddington-limit plasma plumes off the limb
+      float radialFalloff = exp(-alt * 3.15) / (0.14 + alt * alt * 2.4);
+      float outerFade = smoothstep(isHotBStar > 0.5 ? 2.20 : 1.30, 0.40, alt);
+
+      vec3 dir = p / max(r, 0.001);
+      vec3 twistDir = dir;
+      twistDir.xz = rot2(alt * 0.28 - uTime * 0.030) * twistDir.xz;
+      vec3 sp1 = twistDir * 1.45 - dir * (uTime * 0.05);
+      float plume1 = texture(uPlasmaVol, sp1 * 0.45).a;
+      float plume2 = texture(uPlasmaVol, twistDir * 2.45 + vec3(alt * 0.35 - uTime * 0.07)).r;
+      float streamers = 0.52 + 0.88 * pow(clamp(plume1 * 0.58 + plume2 * 0.42, 0.0, 1.0), 1.85);
+      float coronaDens = radialFalloff * outerFade * streamers;
+
+      // 2. Subtle translucent equatorial outflow / B[e] decretion veil (metal-poor rapid-rotator signature!)
+      float diskDens = 0.0;
+      if (isHotBStar > 0.5 && alt > 0.05) {
+        vec3 q = p;
+        q.xy = rot2(0.26) * q.xy;
+        q.yz = rot2(0.18) * q.yz;
+        float eqDist = abs(q.y) / max(starRad, 0.1);
+        float radEq  = length(q.xz) / max(starRad, 0.1);
+        float thinDisk = exp(-eqDist * eqDist * (14.0 / (0.35 + alt * 0.9)));
+        float ringEnv  = smoothstep(0.98, 1.32, radEq) * exp(-max(0.0, radEq - 1.25) * 1.45);
+        // Spiraling gossamer ionized gas streaks inside the thin equatorial outflow
+        float ang = atan(q.z, q.x);
+        vec3 spiralP = vec3(cos(ang + radEq * 1.65 - uTime * 0.06), sin(ang + radEq * 1.65 - uTime * 0.06), radEq * 0.65);
+        float streaks = pow(clamp(texture(uPlasmaVol, spiralP * 0.58 + vec3(0.2)).a * 0.72 + texture(uPlasmaVol, spiralP * 1.35).r * 0.38, 0.0, 1.0), 1.75);
+        diskDens = thinDisk * ringEnv * (0.18 + 0.95 * streaks) * 0.48;
+      }
+
+      vec3 localCol = mix(coreCol, outerCol, smoothstep(0.05, 1.35, alt));
+      // Subtle warm pearl-violet edge tint on tenuous outer outflow wisps
+      localCol += applySpectrum(vec3(0.45, 0.34, 0.85), 1.0) * diskDens * 0.28;
+
+      accum += localCol * (coronaDens + diskDens) * ds;
+      t += ds;
+    }
+
+    float uvLift = 1.0 + uUvBoost * 1.15;
+    float ndCut = mix(1.0, 0.36, uNdContrast);
+    return accum * (0.125 * strength * uvLift * ndCut / max(starRad, 0.1));
   }
 
-  float lightOpticalDepth(vec3 p) {
-    vec3 toStar = STAR_POS - p;
-    float d = length(toStar);
-    vec3 dir = toStar / max(d, 0.001);
-    float step1 = min(d * 0.26, 0.14);
-    float step2 = min(d * 0.58, 0.34);
-    return fastDustSample(p + dir * step1) * step1
-         + fastDustSample(p + dir * step2) * (step2 - step1);
+  // ---------------------------------------------------------------------------
+  // Delicate Translucent Colliding-Wind Bow Shock (WR 140 / Eta Carinae Physics)
+  // Whisper-thin curved plasma shock veil cleanly bounded without hard edges!
+  // ---------------------------------------------------------------------------
+  vec3 renderBowShock(vec3 ro, vec3 rd, vec3 primPos, vec3 compPos, float tStop) {
+    vec3 axis = normalize(primPos - compPos);
+    vec3 shockCenter = compPos + axis * 0.38;
+    float boundR = 1.45;
+    vec2 hit = hitSphere(ro, rd, shockCenter, boundR);
+    if (hit.y < 0.0) return vec3(0.0);
+
+    float tNear = max(0.02, hit.x);
+    float tFar  = min(hit.y, tStop);
+    if (tFar <= tNear) return vec3(0.0);
+
+    vec3 refUp = abs(axis.y) < 0.9 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0);
+    vec3 uAx = normalize(cross(refUp, axis));
+    vec3 vAx = cross(axis, uAx);
+
+    int N = (uWindSteps < 18) ? 18 : 34;
+    float ds = (tFar - tNear) / float(N);
+    float t = tNear + ds * ign(gl_FragCoord.xy + 13.0) * 0.55;
+
+    vec3 apexCol = applySpectrum(vec3(0.55, 0.88, 1.10), 1.0);
+    vec3 wingCol = applySpectrum(vec3(1.00, 0.58, 0.24), 0.3);
+
+    vec3 accum = vec3(0.0);
+    for (int i = 0; i < N; i++) {
+      vec3 wp = ro + rd * t;
+      vec3 p  = wp - compPos;
+      // Smooth spherical fade well inside bounding sphere (ZERO hard cutoff edge!)
+      float sphereFade = smoothstep(boundR, boundR * 0.52, length(wp - shockCenter));
+      float x = dot(p, axis);
+      float rPerp = length(p - axis * x);
+
+      float apex = 0.54;
+      float xShock = apex - 0.68 * rPerp * rPerp;
+      float distToSurf = abs(x - xShock);
+
+      // Razor-delicate translucent shock sheet
+      float sheetW = 0.032 + 0.045 * rPerp;
+      float sheet = exp(-pow(distToSurf / sheetW, 2.0));
+      float wingFade = smoothstep(-0.55, 0.40, x) * smoothstep(1.18, 0.22, rPerp) * sphereFade;
+
+      if (sheet * wingFade > 0.005) {
+        vec3 sampleP = vec3(dot(p, uAx), dot(p, vAx), x + uTime * 0.12);
+        float turb = texture(uPlasmaVol, sampleP * 1.10).a * 0.62 + texture(uPlasmaVol, sampleP * 2.15).r * 0.38;
+        float wisps = 0.24 + 1.15 * pow(clamp(turb, 0.0, 1.0), 2.1);
+        float apexHeat = smoothstep(-0.20, 0.50, x);
+        vec3 c = mix(wingCol, apexCol, apexHeat);
+        accum += c * sheet * wingFade * wisps * (0.35 + 0.85 * apexHeat) * ds;
+      }
+      t += ds;
+    }
+
+    float ndCut = mix(1.0, 0.34, uNdContrast);
+    return accum * (0.34 * ndCut);
   }
 
-  // Crisp 3D optical star sprite with JWST 6-point + Hubble 4-point diffraction spikes
-  vec3 renderHeroStar(vec3 ro, vec3 rd, vec3 starPos, vec3 baseCol, float radiusScale, float brightness, float tMax) {
-    vec3 toS = starPos - ro;
+  // ---------------------------------------------------------------------------
+  // Speculative Wide-Orbit Primordial Super-Jupiter ("b Centauri b" Analogue!)
+  // Banded H/He clouds, blazing sapphire crescent from Earendel, newborn night-side
+  // thermal glow, translucent ring with true 3D shadow, and UV photoevaporating H tail!
+  // ---------------------------------------------------------------------------
+  vec3 shadePlanet(vec3 hitP, vec3 N, vec3 viewDir, vec3 planetPos, vec3 primPos, vec3 compPos) {
+    // Tilted planetary spin axis (22 deg obliquity)
+    vec3 lp = N;
+    lp.xy = rot2(0.36) * lp.xy;
+    lp.xz = rot2(uTime * 0.11) * lp.xz;
+
+    // Banded zonal hydrogen-helium gas-giant weather belts + swirling storm eddies!
+    float lat = lp.y;
+    vec3 sampleP = vec3(lp.x * 1.4, lp.y * 4.2, lp.z * 1.4);
+    float warp = (texture(uPlasmaVol, sampleP * 0.42).r - 0.5) * 0.26;
+    float bands = 0.5 + 0.5 * sin((lat + warp) * 22.0 + sin(lat * 9.0) * 1.2);
+    float swirl = texture(uPlasmaVol, vec3(lp.x * 2.2 + warp, lp.y * 5.5, lp.z * 2.2) + vec3(uTime * 0.015, 0.0, 0.0)).g;
+    float fineCloud = texture(uPlasmaVol, lp * 3.8 + vec3(warp * 0.6)).r;
+
+    // Primordial H/He atmosphere albedo (deep indigo-slate belts + dusty cream-azure zones)
+    vec3 beltCol = vec3(0.11, 0.15, 0.26);
+    vec3 zoneCol = vec3(0.46, 0.56, 0.72);
+    vec3 stormCol = vec3(0.68, 0.56, 0.44);
+    vec3 albedo = mix(beltCol, zoneCol, smoothstep(0.22, 0.80, bands * 0.72 + fineCloud * 0.28));
+    albedo = mix(albedo, stormCol, pow(clamp(swirl * 0.7 + fineCloud * 0.3, 0.0, 1.0), 3.2) * 0.45);
+
+    // Primary illumination from Earendel (blazing 15,000 K electric blue-white!)
+    vec3 L1 = normalize(primPos - hitP);
+    float ndl1 = dot(N, L1);
+    float diff1 = smoothstep(-0.08, 0.92, ndl1);
+
+    // Secondary soft warm fill light from Earendel's cooler golden companion star
+    vec3 L2 = normalize(compPos - hitP);
+    float diff2 = max(0.0, dot(N, L2));
+
+    // Specular forward atmospheric sheen & electric sapphire Rayleigh rim on sunlit crescent!
+    float mu = clamp(dot(N, viewDir), 0.0, 1.0);
+    float fresnel = pow(1.0 - mu, 3.2);
+    vec3 sunLight = vec3(0.58, 0.84, 1.18) * 1.55;
+    vec3 compLight = vec3(1.00, 0.58, 0.24) * 0.28;
+
+    vec3 col = albedo * (sunLight * diff1 + compLight * diff2);
+
+    // Rayleigh atmospheric blue haze wrapping around the crescent terminator!
+    float atmoRim = fresnel * smoothstep(-0.22, 0.55, ndl1);
+    col += vec3(0.32, 0.72, 1.15) * atmoRim * 1.45;
+    // Soft twilight scattering band right along the day-night terminator
+    float term = exp(-pow((ndl1 + 0.02) / 0.16, 2.0)) * (0.45 + 0.55 * fresnel);
+    col += vec3(0.28, 0.54, 0.95) * term * 0.34;
+
+    // Newborn giant internal thermal glow peeking faintly through dark cloud breaks on the night side!
+    float nightMask = smoothstep(0.15, -0.35, ndl1);
+    float cloudGap = pow(clamp(1.0 - (bands * 0.65 + fineCloud * 0.35), 0.0, 1.0), 2.4);
+    col += vec3(0.88, 0.26, 0.06) * nightMask * cloudGap * 0.22;
+
+    return applySpectrum(col, 0.5);
+  }
+
+  // Translucent tilted icy/primordial planetary ring with real 3D planet shadow!
+  vec4 renderPlanetRing(vec3 ro, vec3 rd, vec3 planetPos, vec3 primPos, float tMax) {
+    vec3 ringN = normalize(vec3(-0.28, 0.92, 0.26));
+    float denom = dot(rd, ringN);
+    if (abs(denom) < 0.001) return vec4(0.0);
+    float t = dot(planetPos - ro, ringN) / denom;
+    if (t <= 0.02 || t >= tMax) return vec4(0.0);
+
+    vec3 p = (ro + rd * t) - planetPos;
+    float r = length(p);
+    float rIn = PLANET_RAD * 1.38;
+    float rOut = PLANET_RAD * 2.48;
+    if (r < rIn || r > rOut) return vec4(0.0);
+
+    float u = (r - rIn) / (rOut - rIn);
+    float edgeFade = smoothstep(0.0, 0.10, u) * smoothstep(1.0, 0.86, u);
+    // Concentric resonant ringlet bands + Cassini-style gap
+    float ringlets = 0.55 + 0.45 * sin(u * 42.0 + sin(u * 13.0) * 1.5);
+    float gap = 1.0 - 0.82 * exp(-pow((u - 0.62) / 0.045, 2.0));
+    float alpha = edgeFade * (0.14 + 0.34 * ringlets) * gap;
+
+    // Soft penumbra shadow cast by the gas giant onto its own ring (real extended-star penumbra from giant Earendel!)
+    vec3 hitP = ro + rd * t;
+    vec3 toStar = normalize(primPos - hitP);
+    vec3 oc = hitP - planetPos;
+    float proj = dot(-oc, toStar);
+    float shadow = 1.0;
+    if (proj > 0.0) {
+      float perp = length(oc + toStar * proj);
+      shadow = smoothstep(PLANET_RAD * 0.88, PLANET_RAD * 1.14, perp);
+    }
+
+    vec3 ringCol = mix(vec3(0.56, 0.80, 1.08), vec3(0.86, 0.92, 1.04), ringlets) * (0.06 + 0.84 * shadow);
+    // In deep shadow the icy ring barely scatters light (keeps shadowed side velvety dark instead of grey!)
+    float finalAlpha = clamp(alpha * mix(0.18, 1.0, shadow), 0.0, 0.72);
+    return vec4(applySpectrum(ringCol, 0.6), finalAlpha);
+  }
+
+  // Silky UV-Photoevaporating Hydrogen Comet-Tail streaming directly away from Earendel!
+  vec3 renderPhotoevapTail(vec3 ro, vec3 rd, vec3 planetPos, vec3 primPos, float tStop) {
+    vec3 awayDir = normalize(planetPos - primPos);
+    vec3 tailCenter = planetPos + awayDir * 0.55;
+    float boundR = 0.92;
+    vec2 hit = hitSphere(ro, rd, tailCenter, boundR);
+    if (hit.y < 0.0) return vec3(0.0);
+
+    float tNear = max(0.02, hit.x);
+    float tFar  = min(hit.y, tStop);
+    if (tFar <= tNear) return vec3(0.0);
+
+    int N = 18;
+    float ds = (tFar - tNear) / float(N);
+    float t = tNear + ds * ign(gl_FragCoord.xy + 29.0) * 0.6;
+    vec3 tailCol = applySpectrum(vec3(0.36, 0.72, 1.08), 1.0);
+    vec3 accum = vec3(0.0);
+
+    for (int i = 0; i < N; i++) {
+      vec3 wp = ro + rd * t;
+      vec3 p  = wp - planetPos;
+      float sFade = smoothstep(boundR, boundR * 0.48, length(wp - tailCenter));
+      float dAlong = dot(p, awayDir);
+      if (dAlong > -0.05 && dAlong < 1.35) {
+        float dPerp = length(p - awayDir * dAlong);
+        float coneR = PLANET_RAD * (0.95 + 0.52 * max(0.0, dAlong));
+        float shell = exp(-pow(dPerp / coneR, 2.0) * 2.2) * smoothstep(-0.04, 0.16, dAlong) * exp(-max(0.0, dAlong) * 1.95);
+        float wisp = 0.45 + 0.85 * texture(uPlasmaVol, (p - awayDir * uTime * 0.18) * 2.2).a;
+        accum += tailCol * shell * wisp * sFade * ds;
+      }
+      t += ds;
+    }
+    return accum * 0.55;
+  }
+
+  // Natural silky optical corona halo (NO thick curved laser beams across the screen!)
+  // Uses true straight screen-space projection for ultra-delicate pin-thin star glints only when small/distant!
+  vec3 renderOpticalGlare(vec3 ro, vec3 rd, vec3 center, float starRad, vec3 col, float power, float tOcc, vec2 ndc, float aspect) {
+    vec3 toS = center - ro;
     float tProj = dot(toS, rd);
-    if (tProj <= 0.02 || tProj > tMax) return vec3(0.0);
+    if (tProj <= 0.05 || tProj > tOcc + 0.01) return vec3(0.0);
 
-    vec3 closest = ro + rd * tProj;
-    vec3 offset = closest - starPos;
-    float distPerp = length(offset);
-    // Angular separation normalized by distance so star stays crisp at every zoom level
-    float ang = distPerp / max(tProj, 0.18);
+    vec3 offset = (ro + rd * tProj) - center;
+    float dPerp = length(offset);
+    float angRad = starRad / max(tProj, 0.2);
 
-    // Project offset onto camera plane for optical diffraction spikes
-    float sx = dot(offset, uCamRight) / max(tProj, 0.18);
-    float sy = dot(offset, uCamUp) / max(tProj, 0.18);
-    vec2 sp = vec2(sx, sy);
+    // Soft silky radial lens scattering aura around the star's limb (always smooth, never laser-thick!)
+    float rNorm = max(dPerp / max(starRad * 1.02, 0.025), 1e-4);
+    float softCorona = 0.042 / (pow(rNorm, 2.35) + 0.16) + 0.012 / (pow(rNorm, 1.45) + 0.55);
 
-    float r = max(ang / radiusScale, 1e-4);
+    // Ultra-delicate straight screen-space diffraction needles ONLY when star appears small/distant (never on huge close-up spheres!)
+    float spikes = 0.0;
+    float farFactor = smoothstep(0.14, 0.025, angRad);
+    if (farFactor > 0.01) {
+      float zCam = dot(toS, uCamFwd);
+      if (zCam > 0.1) {
+        float xCam = dot(toS, uCamRight);
+        float yCam = dot(toS, uCamUp);
+        vec2 starScreen = vec2(xCam / (zCam * uFovScale), yCam / (zCam * uFovScale));
+        vec2 curScreen  = vec2(ndc.x * aspect, ndc.y);
+        vec2 sp = curScreen - starScreen;
+        float needleW = 0.0022;
+        float len = clamp(0.18 * power, 0.04, 0.24);
+        float sh = exp(-abs(sp.y) / needleW) * exp(-abs(sp.x) / len);
+        float sv = exp(-abs(sp.x) / needleW) * exp(-abs(sp.y) / len);
+        spikes = (sh + sv) * farFactor * 0.52;
+      }
+    }
 
-    // Intense white-hot photosphere core + smooth Mie / optical halo
-    float core = exp(-r * r * 95.0) * 6.5 + exp(-r * 9.5) * 1.45;
-    float halo = 0.042 / (pow(r, 1.65) + 0.022);
-
-    // Crisp 4-point cross spikes (tight jewel-like optical diffraction needles)
-    float s4h = exp(-abs(sp.y) / (radiusScale * 0.038)) * exp(-abs(sp.x) / (radiusScale * 1.45));
-    float s4v = exp(-abs(sp.x) / (radiusScale * 0.038)) * exp(-abs(sp.y) / (radiusScale * 1.45));
-    float spike4 = (s4h + s4v) * 1.05;
-
-    // Crisp 6-point JWST hexagonal-mirror spikes (30 deg, 90 deg, 150 deg)
-    vec2 sp60  = rot2(PI / 3.0) * sp;
-    vec2 sp120 = rot2(2.0 * PI / 3.0) * sp;
-    float j1 = exp(-abs(sp.x) / (radiusScale * 0.032)) * exp(-abs(sp.y) / (radiusScale * 1.65));
-    float j2 = exp(-abs(sp60.x) / (radiusScale * 0.032)) * exp(-abs(sp60.y) / (radiusScale * 1.45));
-    float j3 = exp(-abs(sp120.x) / (radiusScale * 0.032)) * exp(-abs(sp120.y) / (radiusScale * 1.45));
-    float jSec = exp(-abs(sp.y) / (radiusScale * 0.034)) * exp(-abs(sp.x) / (radiusScale * 0.72)) * 0.32;
-    float spike6 = (j1 + j2 + j3 + jSec) * 0.88;
-
-    float spikes = mix(spike4, spike6, uSpikeMode);
-
-    // Subtle chromatic dispersion along spikes (pure diamond core -> sapphire/amber fringes)
-    vec3 coreCol = mix(baseCol, vec3(1.0, 0.99, 0.98), clamp(core * 0.45, 0.0, 1.0));
-    vec3 spikeCol = mix(baseCol * vec3(0.88, 0.96, 1.12), vec3(1.0), exp(-r * 4.5));
-
-    return (coreCol * core + baseCol * halo + spikeCol * spikes) * brightness;
+    float glareAmp = power * uGlareMul * mix(0.28, 1.0, smoothstep(0.50, 0.12, angRad));
+    return applySpectrum(col, 1.0) * (softCorona * 0.72 + spikes) * glareAmp;
   }
 
-  // Deep-space background: razor-sharp varied-magnitude 3D stars + distant Sunrise Arc
-  vec3 renderDeepSpace(vec3 rd) {
-    vec3 bg = vec3(0.0022, 0.0032, 0.0054);
+  // ---------------------------------------------------------------------------
+  // Authentic Early-Universe Local Sky (Inside Host Galaxy WHL0137-zD1 at t0 + 0.9 Gyr!)
+  // Clean dark cosmos + faint un-lensed clumpy primordial star-forming galaxy band
+  // ---------------------------------------------------------------------------
+  vec3 renderPrimordialSky(vec3 rd) {
+    vec3 bg = vec3(0.0014, 0.0020, 0.0038);
 
-    // 3 multi-scale cubical-grid celestial star layers (zero seams, sub-pixel pinpricks)
+    // 3 multi-scale crisp pinprick star layers (cleaner, slightly bluer/younger early-universe stellar population!)
     for (int layer = 0; layer < 3; layer++) {
-      float scale = (layer == 0) ? 145.0 : (layer == 1 ? 265.0 : 440.0);
+      float scale = (layer == 0) ? 140.0 : (layer == 1 ? 260.0 : 420.0);
       vec3 p = rd * scale;
       vec3 cell = floor(p);
       vec3 f = fract(p) - 0.5;
-      vec3 rnd = hash33(cell + float(layer) * 71.7);
+      vec3 rnd = hash33(cell + float(layer) * 63.1);
 
-      float prob = (layer == 0) ? 0.968 : (layer == 1 ? 0.955 : 0.935);
+      float prob = (layer == 0) ? 0.972 : (layer == 1 ? 0.958 : 0.940);
       if (rnd.x > prob) {
-        vec3 offset = (rnd - 0.5) * 0.62;
-        vec3 d = f - offset;
+        vec3 d = f - (rnd - 0.5) * 0.62;
         float dist2 = dot(d, d);
-        float mag = pow(fract(rnd.y * 19.37), 3.4);
-        float sharp = exp(-dist2 * (layer == 0 ? 115.0 : (layer == 1 ? 165.0 : 220.0)));
-
-        // Realistic blackbody Kelvin star color distribution
+        float mag = pow(fract(rnd.y * 17.31), 3.6);
+        float sharp = exp(-dist2 * (layer == 0 ? 340.0 : (layer == 1 ? 420.0 : 520.0)));
+        // Early-universe stars skew hotter/bluer (young O/B/A stars) with occasional warm giants
         float temp = rnd.z;
-        vec3 sCol = temp < 0.25 ? vec3(0.68, 0.82, 1.00)
-                  : temp < 0.68 ? vec3(0.96, 0.96, 0.98)
-                  : temp < 0.88 ? vec3(1.00, 0.89, 0.72)
-                                : vec3(1.00, 0.66, 0.46);
-
-        float lum = sharp * (0.28 + 2.35 * mag) * (layer == 0 ? 1.15 : (layer == 1 ? 0.72 : 0.42));
-
-        // Rare bright background field stars get tiny razor-sharp 4-point diffraction needles
-        if (layer == 0 && mag > 0.58) {
-          float spk = (exp(-abs(d.x) * 42.0) * exp(-abs(d.y) * 5.8)
-                     + exp(-abs(d.y) * 42.0) * exp(-abs(d.x) * 5.8)) * mag * 0.55;
-          lum += spk;
-        }
+        vec3 sCol = temp < 0.44 ? vec3(0.66, 0.83, 1.00)
+                  : temp < 0.78 ? vec3(0.95, 0.96, 1.00)
+                                : vec3(1.00, 0.82, 0.62);
+        float lum = sharp * (0.28 + 2.15 * mag) * (layer == 0 ? 1.05 : (layer == 1 ? 0.66 : 0.38));
         bg += sCol * lum;
       }
     }
 
-    // Distant razor-thin Sunrise Arc (WHL0137-zD1) — delicate gravitationally lensed arc cleanly placed in deep space
-    vec3 arcDir = normalize(vec3(0.46, -0.18, -0.87));
-    vec3 arcUp  = normalize(cross(arcDir, vec3(0.18, 0.96, 0.16)));
-    vec3 arcRt  = cross(arcUp, arcDir);
-    float az = dot(rd, arcRt);
-    float el = dot(rd, arcUp);
-    float front = smoothstep(0.45, 0.85, dot(rd, arcDir));
-    if (front > 0.01) {
-      float curve = el - (0.36 * az * az - 0.015);
-      float arcThread = exp(-curve * curve * 28000.0) * exp(-az * az * 42.0) * front;
-      float arcHalo   = exp(-curve * curve * 3600.0) * exp(-az * az * 26.0) * front;
-      float knot1 = exp(-pow(az + 0.095, 2.0) * 14000.0) * exp(-curve * curve * 42000.0);
-      float knot2 = exp(-pow(az - 0.110, 2.0) * 16000.0) * exp(-curve * curve * 45000.0);
-      float knot3 = exp(-pow(az + 0.025, 2.0) * 22000.0) * exp(-curve * curve * 52000.0);
-      bg += uColArc * (arcThread * 0.38 + arcHalo * 0.065 + (knot1 + knot2 + knot3) * 0.85 * front);
+    // Host galaxy WHL0137-zD1 seen FROM INSIDE IT (NOT a gravitational lens arc!):
+    // A faint, clean, crisp irregular early-universe Milky Way band of young blue starburst knots
+    vec3 galNormal = normalize(vec3(0.32, 0.86, -0.40));
+    float galLat = dot(rd, galNormal);
+    float band = exp(-galLat * galLat * 26.0);
+    if (band > 0.005) {
+      vec3 q = rd * 2.2 + vec3(0.41, 0.17, 0.73);
+      float clumpy = texture(uPlasmaVol, q * 0.45).r * 0.6 + texture(uPlasmaVol, q * 1.15).g * 0.4;
+      float dustLane = smoothstep(0.28, 0.78, texture(uPlasmaVol, q * 0.82 + vec3(0.2)).r);
+      vec3 galCol = vec3(0.22, 0.42, 0.74);
+      bg += galCol * band * (0.016 * clumpy * dustLane);
+
+      // Razor-sharp pinpoint young blue star clusters along the host galaxy plane
+      vec3 gp = rd * 240.0;
+      vec3 gc = floor(gp);
+      vec3 gf = fract(gp) - 0.5;
+      vec3 gr = hash33(gc + 19.7);
+      if (gr.x > 0.945) {
+        vec3 gd = gf - (gr - 0.5) * 0.55;
+        float gm = pow(fract(gr.y * 23.1), 3.2);
+        bg += vec3(0.72, 0.88, 1.00) * exp(-dot(gd, gd) * 460.0) * gm * band * 1.15;
+      }
     }
 
-    return bg;
+    return applySpectrum(bg, 0.5);
+  }
+
+  // ---------------------------------------------------------------------------
+  // JWST From Earth View (How Hubble & JWST Actually Observe Earendel at z ≈ 6.2!)
+  // Foreground galaxy cluster WHL0137-08 + gravitationally lensed Sunrise Arc + >4,000x Earendel pinpoint
+  // ---------------------------------------------------------------------------
+  vec3 renderJwstLensedView(vec2 ndc, float aspect) {
+    vec2 p = vec2(ndc.x * aspect, ndc.y);
+    // Allow gentle pan/zoom from camera orbit controls
+    float zoom = clamp(5.5 / max(length(uCamPos), 1.5), 0.55, 3.2);
+    vec2 uv = (p / zoom) + vec2(uCamPos.x * 0.04, uCamPos.y * 0.04);
+
+    vec3 col = vec3(0.0022, 0.0026, 0.0042);
+
+    // Deep-field background galaxies & stars (JWST NIRCam field)
+    for (int layer = 0; layer < 2; layer++) {
+      float sc = (layer == 0) ? 36.0 : 72.0;
+      vec2 g = floor(uv * sc);
+      vec2 f = fract(uv * sc) - 0.5;
+      vec3 rnd = hash33(vec3(g, float(layer) * 11.3));
+      if (rnd.x > 0.88) {
+        vec2 d = f - (rnd.yz - 0.5) * 0.62;
+        float ell = 0.55 + 0.9 * fract(rnd.x * 37.0);
+        vec2 dr = rot2(rnd.y * PI) * d;
+        float r2 = dr.x * dr.x * ell + dr.y * dr.y / ell;
+        float gGlow = exp(-r2 * (layer == 0 ? 48.0 : 95.0)) * pow(fract(rnd.z * 13.7), 2.4);
+        vec3 gCol = rnd.z < 0.45 ? vec3(0.95, 0.72, 0.46)
+                  : rnd.z < 0.78 ? vec3(0.78, 0.86, 1.00)
+                                 : vec3(1.00, 0.46, 0.28);
+        col += gCol * gGlow * (layer == 0 ? 0.58 : 0.34);
+      }
+    }
+
+    // Foreground lensing cluster WHL0137-08 (warm golden elliptical cluster galaxies bending spacetime!)
+    vec2 cg1 = uv - vec2(-0.58, -0.34);
+    col += vec3(1.00, 0.82, 0.56) * (0.28 * exp(-dot(cg1, cg1) * 14.0) + 0.85 * exp(-dot(cg1, cg1) * 120.0));
+    vec2 cg2 = uv - vec2(-0.28, -0.52);
+    col += vec3(1.00, 0.78, 0.50) * (0.14 * exp(-dot(cg2, cg2) * 32.0) + 0.52 * exp(-dot(cg2, cg2) * 240.0));
+    vec2 cg3 = uv - vec2(0.56, 0.42);
+    col += vec3(0.98, 0.80, 0.55) * (0.12 * exp(-dot(cg3, cg3) * 38.0) + 0.45 * exp(-dot(cg3, cg3) * 260.0));
+
+    // The famous gravitationally stretched Sunrise Arc (WHL0137-zD1) curving diagonally across the frame!
+    vec2 arcP = rot2(-0.62) * (uv - vec2(0.02, -0.04));
+    float arcCurve = arcP.y - (0.34 * arcP.x * arcP.x - 0.03);
+    float arcMask  = exp(-arcP.x * arcP.x * 3.2);
+    float arcCore  = exp(-arcCurve * arcCurve * 6400.0) * arcMask;
+    float arcHalo  = exp(-arcCurve * arcCurve * 750.0) * arcMask;
+
+    // Mirrored star-forming cluster knots along the Sunrise Arc (real symmetric lensing pairs 1a/1b & 2a/2b!)
+    float k1a = exp(-pow(arcP.x - 0.14, 2.0) * 1400.0) * exp(-arcCurve * arcCurve * 8500.0);
+    float k1b = exp(-pow(arcP.x + 0.14, 2.0) * 1400.0) * exp(-arcCurve * arcCurve * 8500.0);
+    float k2a = exp(-pow(arcP.x - 0.34, 2.0) * 900.0)  * exp(-arcCurve * arcCurve * 6500.0);
+    float k2b = exp(-pow(arcP.x + 0.34, 2.0) * 900.0)  * exp(-arcCurve * arcCurve * 6500.0);
+
+    vec3 sunriseGold = vec3(1.00, 0.56, 0.22);
+    vec3 knotAmber   = vec3(1.00, 0.72, 0.36);
+    col += sunriseGold * (arcCore * 0.72 + arcHalo * 0.14) + knotAmber * (k1a + k1b + (k2a + k2b) * 0.78) * 1.15;
+
+    // Subtle scientific dashed critical curve (gravitational lensing caustic slicing right through Earendel!)
+    float causticDist = abs(arcP.x - (arcP.y * 0.18));
+    float dash = smoothstep(0.35, 0.65, sin(arcP.y * 58.0));
+    float causticLine = exp(-causticDist * causticDist * 65000.0) * dash * smoothstep(0.68, 0.15, abs(arcP.y));
+    col += vec3(0.45, 0.78, 1.00) * causticLine * 0.32;
+
+    // EARENDEL (WHL0137-LS) — blazing >4,000x magnified unresolved pinpoint right on the caustic at arcP=(0, -0.03)!
+    vec2 ep = arcP - vec2(0.0, -0.03);
+    float er = length(ep);
+    float eCore = exp(-er * er * 9200.0) * 3.8 + exp(-er * 48.0) * 0.75;
+    // Authentic JWST 6-point diffraction signature on Earendel
+    vec2 e60  = rot2(PI / 3.0) * ep;
+    vec2 e120 = rot2(2.0 * PI / 3.0) * ep;
+    float es1 = exp(-abs(ep.x) * 380.0) * exp(-abs(ep.y) * 18.0);
+    float es2 = exp(-abs(e60.x) * 380.0) * exp(-abs(e60.y) * 21.0);
+    float es3 = exp(-abs(e120.x) * 380.0) * exp(-abs(e120.y) * 21.0);
+    float eSpikes = (es1 + es2 + es3) * 0.95;
+    vec3 eCol = vec3(1.00, 0.88, 0.74); // Redshifted warm white-amber in JWST NIRCam filters
+    col += eCol * (eCore + eSpikes);
+
+    return col;
   }
 
   void main() {
     vec2 ndc = (gl_FragCoord.xy / uRes) * 2.0 - 1.0;
     float aspect = uRes.x / uRes.y;
+
+    if (uJwstMode == 1) {
+      vec3 jCol = renderJwstLensedView(ndc, aspect);
+      fragColor = vec4(max(jCol, vec3(0.0)), 1.0);
+      return;
+    }
+
     vec3 rd = normalize(uCamFwd + uCamRight * (ndc.x * aspect * uFovScale) + uCamUp * (ndc.y * uFovScale));
     vec3 ro = uCamPos;
 
-    // Ray-sphere intersection against volumetric domain (R = 2.60)
-    const float R = 2.60;
-    float b = dot(ro, rd);
-    float c = dot(ro, ro) - R * R;
-    float disc = b * b - c;
+    // Start with authentic dark early-universe sky (NO planetary nebula!)
+    vec3 color = renderPrimordialSky(rd);
+    float bestT = 1e6;
 
-    vec3 accumLight = vec3(0.0);
-    float trans = 1.0;
-
-    // Hero star ray depth (for exact depth-occluded volumetric blending!)
-    float tStar = dot(STAR_POS - ro, rd);
-    float tComp = dot(COMP_POS - ro, rd);
-    float transAtStar = 1.0;
-    float transAtComp = 1.0;
-    bool starPassed = false;
-    bool compPassed = false;
-
-    if (disc > 0.0) {
-      float sq = sqrt(disc);
-      float tNear = max(0.02, -b - sq);
-      float tFar  = -b + sq;
-
-      if (tFar > tNear) {
-        int N = uSteps;
-        float span = tFar - tNear;
-        float baseStep = span / float(N);
-        // Fine silky jitter removes volumetric slicing without visible stipple
-        float jitter = ign(gl_FragCoord.xy) * 0.42;
-        float t = tNear + baseStep * jitter;
-
-        // Forward scattering phase factor toward central star
-        float starAlign = dot(rd, normalize(STAR_POS - ro));
-
-        for (int i = 0; i < uSteps; i++) {
-          if (t > tFar || trans < 0.008) break;
-
-          // Record exact foreground transmittance as ray crosses Earendel & its companion
-          if (!starPassed && t >= tStar && tStar > 0.02) {
-            transAtStar = trans;
-            starPassed = true;
-          }
-          if (!compPassed && t >= tComp && tComp > 0.02) {
-            transAtComp = trans;
-            compPassed = true;
-          }
-
-          vec3 p = ro + rd * t;
-          float rFromStar = length(p - STAR_POS);
-
-          // Slightly finer steps inside the high-detail shell & core
-          float stepMul = mix(0.78, 1.24, smoothstep(0.95, 2.35, rFromStar));
-          float ds = baseStep * stepMul;
-
-          float ridgeSharp = 0.0;
-          float innerWarmth = 0.0;
-          vec4 vol = evaluateVolume(p, ridgeSharp, innerWarmth);
-          float shellD = vol.x;
-          float dustD  = vol.y;
-          float innerD = vol.z;
-          float outerD = vol.w;
-
-          float totalDens = shellD + dustD + innerD + outerD;
-          if (totalDens > 0.003) {
-            // Bounded physical star irradiance (never explodes to white!)
-            float starIrrad = 1.0 / (0.65 + rFromStar * rFromStar * 0.72);
-
-            // Subtle Henyey-Greenstein forward scattering toward Earendel
-            vec3 toStarDir = normalize(STAR_POS - p);
-            float cosTheta = dot(rd, toStarDir);
-            float g = 0.38;
-            float phase = (1.0 - g * g) / (4.0 * PI * pow(max(0.14, 1.0 + g * g - 2.0 * g * cosTheta), 1.5));
-            float scatter = 0.72 + 1.15 * min(phase, 0.85);
-
-            // Self-shadowing toward Earendel
-            float lit = 1.0;
-            if (shellD + dustD > 0.03) {
-              float od = lightOpticalDepth(p);
-              lit = exp(-od * 2.15);
-            }
-
-            // Crisp molten-gold ionized edge right where Earendel's UV blasts dense dust pillars!
-            float rimEdge = pow(lit, 0.55) * smoothstep(0.06, 0.42, dustD) * (0.40 + 1.35 * ridgeSharp);
-
-            // Physically calibrated high-contrast JWST-grade emission (vibrant cyan + molten gold + velvet black!)
-            // 1. Deep saturated cerulean-sapphire inner ionized cavity
-            vec3 emitInner = uColInner * innerD * (0.48 + 0.82 * starIrrad) * (0.48 + 0.52 * lit);
-            // 2. Razor-crisp shock-compressed lace filaments (blends sapphire -> pearlescent ivory crest -> copper edge)
-            vec3 shellHue  = mix(mix(uColInner * 0.92, uColShell, clamp(0.42 + 0.58 * ridgeSharp, 0.0, 1.0)),
-                                 mix(uColShell * 0.94, uColDust * 1.15, 0.56), innerWarmth);
-            vec3 emitShell = shellHue * shellD * (0.10 + 0.86 * lit * scatter) * (0.44 + 0.98 * ridgeSharp);
-            // 3. Velvety dark umber dust knots (blocks light behind!) with blazing molten-gold ionized rims!
-            vec3 darkCore  = uColOuter * 0.012;
-            vec3 goldRim   = mix(uColDust, vec3(1.0, 0.86, 0.45), 0.32) * (1.28 * rimEdge * starIrrad + 0.18 * lit * lit);
-            vec3 emitDust  = (darkCore + goldRim) * dustD;
-            // 4. Deep burnt-copper outer ionization corona
-            vec3 emitOuter = mix(uColOuter, uColDust * 0.88, clamp(ridgeSharp * 0.62, 0.0, 1.0)) * outerD * (0.24 + 0.52 * lit);
-
-            vec3 emission = emitInner + emitShell + emitDust + emitOuter;
-
-            // Optical extinction: dark dust knots block hard (5.2x) for iconic 3D silhouettes; ionized gas stays airy!
-            float sigmaT = shellD * 0.56 + innerD * 0.14 + dustD * 5.20 + outerD * 0.36;
-            float stepExt = clamp(1.0 - exp(-sigmaT * ds * 1.28), 0.0, 0.99);
-
-            accumLight += trans * emission * ds * 1.20;
-            trans *= (1.0 - stepExt);
-          }
-
-          t += ds;
-        }
-      }
-    }
-
-    if (!starPassed && tStar > 0.02) transAtStar = trans;
-    if (!compPassed && tComp > 0.02) transAtComp = trans;
-
-    // Composite deep-space starfield & Sunrise Arc behind the nebula
-    vec3 color = accumLight + trans * renderDeepSpace(rd);
-
-    // Composite Earendel (or the 2025 NIRSpec Compact Cluster model) with exact foreground dust occlusion!
     if (uClusterMode == 0) {
-      // Primary: Hot B-type supergiant Earendel (WHL0137-LS)
-      vec3 earendel = renderHeroStar(ro, rd, STAR_POS, uColStar, 0.026, 2.35, 20.0);
-      color += earendel * mix(0.18, 1.0, transAtStar);
+      // =======================================================================
+      // MODEL 1: B-TYPE SUPERGIANT BINARY + SPECULATIVE OUTER WORLD
+      // =======================================================================
+      vec2 hPrim   = hitSphere(ro, rd, PRIM_POS, PRIM_RAD);
+      vec2 hComp   = hitSphere(ro, rd, uCompPos, COMP_RAD);
+      vec2 hPlanet = (uShowPlanet == 1) ? hitSphere(ro, rd, uPlanetPos, PLANET_RAD) : vec2(-1.0);
 
-      // Secondary: JWST NIRCam-hinted cooler, redder binary companion
-      vec3 companion = renderHeroStar(ro, rd, COMP_POS, uColComp, 0.011, 0.82, 20.0);
-      color += companion * mix(0.22, 1.0, transAtComp);
+      // Resolve nearest solid 3D body (Earendel, companion star, or speculative wide-orbit gas giant)
+      int hitId = 0;
+      if (hPrim.x > 0.02 && hPrim.x < bestT)   { bestT = hPrim.x; hitId = 1; }
+      if (hComp.x > 0.02 && hComp.x < bestT)   { bestT = hComp.x; hitId = 2; }
+      if (hPlanet.x > 0.02 && hPlanet.x < bestT) { bestT = hPlanet.x; hitId = 3; }
+
+      if (hitId == 1) {
+        vec3 hitP = ro + rd * bestT;
+        vec3 N = normalize(hitP - PRIM_POS);
+        vec3 dirToComp = normalize(uCompPos - hitP);
+        // Earendel: 15,000 K metal-poor B-type supergiant (crisp multi-scale convective photosphere)
+        color = shadePhotosphere(N, -rd, 15000.0, 0.042, 2.75, 1.0, dirToComp, vec3(0.03, 0.015, 0.005));
+      } else if (hitId == 2) {
+        vec3 hitP = ro + rd * bestT;
+        vec3 N = normalize(hitP - uCompPos);
+        vec3 dirToPrim = normalize(PRIM_POS - hitP);
+        // JWST-hinted cooler, redder companion (~5,500 K evolved giant/supergiant irradiated blue by Earendel!)
+        color = shadePhotosphere(N, -rd, 5500.0, -0.075, 3.05, 0.0, dirToPrim, vec3(0.32, 0.66, 1.05));
+      } else if (hitId == 3) {
+        vec3 hitP = ro + rd * bestT;
+        vec3 N = normalize(hitP - uPlanetPos);
+        color = shadePlanet(hitP, N, -rd, uPlanetPos, PRIM_POS, uCompPos);
+      }
+
+      // Add coronal wind plumes, subtle rapid-rotator equatorial veil & delicate colliding-wind bow shock!
+      color += renderStellarWind(ro, rd, PRIM_POS, PRIM_RAD, 1.0, bestT, 1.00);
+      color += renderStellarWind(ro, rd, uCompPos, COMP_RAD, 0.0, bestT, 0.45);
+      color += renderBowShock(ro, rd, PRIM_POS, uCompPos, bestT);
+
+      // Composite speculative outer gas giant's translucent ring + UV-photoevaporating hydrogen tail!
+      if (uShowPlanet == 1) {
+        vec4 ring = renderPlanetRing(ro, rd, uPlanetPos, PRIM_POS, bestT);
+        if (ring.a > 0.001) {
+          color = mix(color, ring.rgb, ring.a);
+        }
+        color += renderPhotoevapTail(ro, rd, uPlanetPos, PRIM_POS, bestT);
+      }
+
+      // Add smooth natural optical corona halo
+      color += renderOpticalGlare(ro, rd, PRIM_POS, PRIM_RAD, vec3(0.42, 0.76, 1.00), 1.00, bestT, ndc, aspect);
+      color += renderOpticalGlare(ro, rd, uCompPos, COMP_RAD, vec3(1.00, 0.62, 0.28), 0.34, bestT, ndc, aspect);
+
     } else {
-      // 2025 NIRSpec Compact Star Cluster hypothesis (Pascale et al.): dense core of early-universe stars
-      vec3 leadStar = renderHeroStar(ro, rd, STAR_POS, uColStar, 0.020, 1.65, 20.0);
-      color += leadStar * mix(0.18, 1.0, transAtStar);
-      int clusterN = uClusterMode * 22;
+      // =======================================================================
+      // MODEL 2: COMPACT PRIMORDIAL STAR CLUSTER (Pascale et al. 2025 NIRSpec)
+      // Realistic Plummer-profile 3D jewel-box globular cluster core (~90 dazzling stars in clean dark space!)
+      // =======================================================================
+      // Subtle collective unresolved core starlight (soft distant glow from hundreds of fainter cluster stars)
+      vec3 toCore = -ro;
+      float tCore = dot(toCore, rd);
+      if (tCore > 0.1) {
+        float dCore = length((ro + rd * tCore));
+        float coreGlow = 0.085 * exp(-dCore * dCore * 1.15) + 0.025 * exp(-dCore * dCore * 0.28);
+        color += applySpectrum(vec3(0.42, 0.68, 1.00), 1.0) * coreGlow;
+      }
+
+      int clusterN = uClusterMode * 88;
       for (int k = 0; k < clusterN; k++) {
         float fk = float(k) + 1.0;
-        vec3 rnd = hash33(vec3(fk * 13.7, fk * 29.3, fk * 7.1)) * 2.0 - 1.0;
-        vec3 sPos = STAR_POS + normalize(rnd) * (0.04 + 0.24 * pow(fract(fk * 0.6180339), 1.4));
-        float isWarm = step(0.68, fract(fk * 0.381966));
-        vec3 sCol = mix(uColStar, uColComp, isWarm * 0.85);
-        float sSize = 0.0055 + 0.0065 * fract(fk * 0.2718);
-        float sBr   = 0.36 + 0.65 * fract(fk * 0.731);
-        color += renderHeroStar(ro, rd, sPos, sCol, sSize, sBr, 20.0) * mix(0.20, 1.0, transAtStar);
+        vec3 rnd = hash33(vec3(fk * 13.71, fk * 29.13, fk * 7.37));
+        // Spherical Plummer distribution: dense sparkling center, organic outer halo
+        float u = clamp(rnd.x, 0.02, 0.96);
+        float shellR = 0.72 / sqrt(pow(u, -0.6667) - 1.0);
+        shellR = min(shellR, 3.2);
+        float cosTh = rnd.y * 2.0 - 1.0;
+        float sinTh = sqrt(max(0.0, 1.0 - cosTh * cosTh));
+        float phi   = rnd.z * 2.0 * PI + uTime * (0.012 / (0.4 + shellR)) * (mod(fk, 2.0) > 0.5 ? 1.0 : -1.0);
+        vec3 sPos = vec3(sinTh * cos(phi), cosTh, sinTh * sin(phi)) * shellR;
+
+        // Mix of hot blue-white O/B giants + white A-stars + warm golden-amber evolved giants
+        float massDraw = fract(fk * 0.381966);
+        float sTemp = massDraw > 0.58 ? mix(13000.0, 22000.0, (massDraw - 0.58) / 0.42)
+                    : massDraw > 0.25 ? mix(7800.0, 13000.0, (massDraw - 0.25) / 0.33)
+                                      : mix(4000.0, 6500.0, massDraw / 0.25);
+        float sLum  = 0.24 + 1.55 * pow(massDraw, 2.4);
+        float sRad  = 0.014 + 0.032 * pow(massDraw, 2.2);
+
+        vec3 toS = sPos - ro;
+        float tProj = dot(toS, rd);
+        if (tProj > 0.15) {
+          float dPerp = length((ro + rd * tProj) - sPos);
+          float ang = dPerp / tProj;
+          float angR = sRad / tProj;
+          float r = ang / max(angR, 0.0022);
+          float core = exp(-r * r * 1.45) * 2.4 + 0.055 / (pow(r, 1.85) + 0.08);
+          vec3 bCol = mix(blackbodyColor(sTemp), vec3(1.0), clamp(exp(-r * r * 3.0) * 0.65, 0.0, 1.0));
+          color += applySpectrum(bCol, step(9000.0, sTemp)) * core * sLum;
+
+          // Subtle razor-thin cross glint on only the top 8 brightest blue giants in the cluster
+          if (k < 8) {
+            color += renderOpticalGlare(ro, rd, sPos, sRad * 0.75, blackbodyColor(sTemp), 0.55 * sLum, 1e6, ndc, aspect);
+          }
+        }
       }
     }
 
@@ -1340,7 +1579,7 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
   }`;
 
   // ---------------------------------------------------------------------------
-  // Bloom & ACES Filmic Post-Processing Shaders
+  // Dual-Scale Selective Bloom & ACES Filmic Tone-Mapping Post-Processing
   // ---------------------------------------------------------------------------
   const BRIGHT_FS = `#version 300 es
   precision highp float;
@@ -1350,8 +1589,7 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
   void main() {
     vec3 c = texture(uTex, vUv).rgb;
     float lum = dot(c, vec3(0.2126, 0.7152, 0.0722));
-    // High selective threshold (>0.95) so ONLY Earendel & incandescent filament crests bloom!
-    float soft = smoothstep(0.92, 2.20, lum);
+    float soft = smoothstep(0.85, 2.05, lum);
     fragColor = vec4(c * soft, 1.0);
   }`;
 
@@ -1378,14 +1616,13 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
   uniform sampler2D uScene;
   uniform sampler2D uBloom1;
   uniform sampler2D uBloom2;
-  uniform vec2 uRes;
+  uniform float uExposure;
   out vec4 fragColor;
 
   vec3 aces(vec3 x) {
     const float a = 2.51, b = 0.03, c = 2.43, d = 0.59, e = 0.14;
     return clamp((x * (a * x + b)) / (x * (c * x + d) + e), 0.0, 1.0);
   }
-
   float dither(vec2 p) {
     return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))) - 0.5;
   }
@@ -1395,41 +1632,30 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
     vec3 b1  = texture(uBloom1, vUv).rgb;
     vec3 b2  = texture(uBloom2, vUv).rgb;
 
-    // Selective dual-scale optical bloom (crisp diamond star glow + delicate filament sheen)
-    vec3 col = hdr + b1 * 0.24 + b2 * 0.14;
+    vec3 col = hdr + b1 * 0.28 + b2 * 0.16;
+    col = aces(col * uExposure);
 
-    // Gentle exposure, ACES Filmic tone mapping & deep-space contrast curve
-    col = aces(col * 1.08);
-    // Crisp dark-space black floor + rich color saturation (prevents grey washout!)
-    col = pow(max(col, vec3(0.0)), vec3(1.12));
-    float luma = dot(col, vec3(0.2126, 0.7152, 0.0722));
-    col = mix(vec3(luma), col, 1.16);
-
-    // Subtle deep-space micro-contrast & delicate observatory edge vignette
     vec2 vig = vUv * 2.0 - 1.0;
-    col *= 1.0 - dot(vig, vig) * 0.11;
+    col *= 1.0 - dot(vig, vig) * 0.09;
 
-    // sRGB transfer + 1/255 triangular dither to banish dark-sky 8-bit banding
     col = pow(max(col, vec3(0.0)), vec3(1.0 / 2.2));
     col += dither(gl_FragCoord.xy) / 255.0;
-
     fragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
   }`;
 
   // ---------------------------------------------------------------------------
-  // Compile Programs & Bake 3D Volumetric Textures
+  // Compile Programs & Bake 3D Stellar Plasma Texture
   // ---------------------------------------------------------------------------
   const vao = gl.createVertexArray();
   gl.bindVertexArray(vao);
 
-  const progNoise = createProgram(QUAD_VS, NOISE_BAKE_FS);
-  const progCurl  = createProgram(QUAD_VS, CURL_BAKE_FS);
-  const progRay   = createProgram(QUAD_VS, RAYMARCH_FS);
+  const progBake   = createProgram(QUAD_VS, PLASMA_BAKE_FS);
+  const progScene  = createProgram(QUAD_VS, STAR_SCENE_FS);
   const progBright = createProgram(QUAD_VS, BRIGHT_FS);
   const progBlur   = createProgram(QUAD_VS, BLUR_FS);
   const progComp   = createProgram(QUAD_VS, COMPOSITE_FS);
 
-  function bake3DTexture(size, prog) {
+  function bake3D(size, prog) {
     const tex = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_3D, tex);
     gl.texStorage3D(gl.TEXTURE_3D, 1, gl.RGBA8, size, size, size);
@@ -1444,31 +1670,24 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
     gl.viewport(0, 0, size, size);
     gl.useProgram(prog);
     const uSlice = gl.getUniformLocation(prog, 'uSlice');
-
     for (let z = 0; z < size; z++) {
       gl.framebufferTextureLayer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, tex, 0, z);
       gl.uniform1f(uSlice, (z + 0.5) / size);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
-
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.deleteFramebuffer(fbo);
     return tex;
   }
 
   const tBake0 = performance.now();
-  const noiseTex3D = bake3DTexture(96, progNoise);
-  const curlTex3D  = bake3DTexture(48, progCurl);
-  const bakeMs = Math.round(performance.now() - tBake0);
-  console.log('Earendel 3D volume bake:', bakeMs + 'ms', 'halfFloat:', useHalfFloat);
+  const plasmaTex3D = bake3D(isSoftware ? 48 : 64, progBake);
+  console.log('Earendel 3D plasma bake:', Math.round(performance.now() - tBake0) + 'ms', 'halfFloat:', useHalfFloat);
 
   // ---------------------------------------------------------------------------
-  // Framebuffers for HDR Raymarch + Dual-Scale Separable Bloom
+  // Framebuffers (with Automatic Mobile Safari RGBA8 Fallback)
   // ---------------------------------------------------------------------------
-  const targets = {
-    scene: null, b1a: null, b1b: null, b2a: null, b2b: null,
-    w: 0, h: 0
-  };
+  const targets = { scene: null, b1a: null, b1b: null, b2a: null, b2b: null, w: 0, h: 0 };
 
   function makeFBO(w, h) {
     function build(half) {
@@ -1482,23 +1701,21 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filter);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-
       const fbo = gl.createFramebuffer();
       gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
       gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
-      const status = gl.checkFramebufferStatus(gl.FRAMEBUFFER);
+      const ok = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-      return { fbo, tex, w, h, ok: status === gl.FRAMEBUFFER_COMPLETE };
+      return { fbo, tex, w, h, ok };
     }
-    let res = build(useHalfFloat);
-    if (!res.ok && useHalfFloat) {
-      // Automatic mobile/Safari fallback if RGBA16F render target is unsupported
-      gl.deleteFramebuffer(res.fbo);
-      gl.deleteTexture(res.tex);
+    let r = build(useHalfFloat);
+    if (!r.ok && useHalfFloat) {
+      gl.deleteFramebuffer(r.fbo);
+      gl.deleteTexture(r.tex);
       useHalfFloat = false;
-      res = build(false);
+      r = build(false);
     }
-    return { fbo: res.fbo, tex: res.tex, w, h };
+    return { fbo: r.fbo, tex: r.tex, w, h };
   }
 
   function destroyFBO(t) {
@@ -1508,16 +1725,16 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
   }
 
   function resizeTargets(force) {
-    const maxDpr = isMobile ? (state.quality === 'ultra' ? 1.45 : 1.15) : (state.quality === 'ultra' ? 1.75 : 1.35);
+    const maxDpr = isMobile ? 1.35 : 1.75;
     const dpr = Math.min(window.devicePixelRatio || 1, maxDpr) * state.resScale;
-    const w = Math.max(240, Math.round(window.innerWidth * dpr));
-    const h = Math.max(200, Math.round(window.innerHeight * dpr));
+    const cw = canvas.clientWidth || window.innerWidth;
+    const ch = canvas.clientHeight || window.innerHeight;
+    const w = Math.max(240, Math.round(cw * dpr));
+    const h = Math.max(200, Math.round(ch * dpr));
     if (!force && targets.w === w && targets.h === h) return;
 
-    canvas.width = w;
-    canvas.height = h;
-    targets.w = w;
-    targets.h = h;
+    canvas.width = w; canvas.height = h;
+    targets.w = w; targets.h = h;
 
     destroyFBO(targets.scene);
     destroyFBO(targets.b1a); destroyFBO(targets.b1b);
@@ -1526,33 +1743,51 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
     const w2 = Math.max(64, w >> 1), h2 = Math.max(64, h >> 1);
     const w4 = Math.max(32, w >> 2), h4 = Math.max(32, h >> 2);
     targets.scene = makeFBO(w, h);
-    targets.b1a = makeFBO(w2, h2);
-    targets.b1b = makeFBO(w2, h2);
-    targets.b2a = makeFBO(w4, h4);
-    targets.b2b = makeFBO(w4, h4);
+    targets.b1a = makeFBO(w2, h2); targets.b1b = makeFBO(w2, h2);
+    targets.b2a = makeFBO(w4, h4); targets.b2b = makeFBO(w4, h4);
   }
 
-  // Uniform location cache
   const U = {
-    ray: {},
-    bright: { uTex: gl.getUniformLocation(progBright, 'uTex') },
-    blur:   { uTex: gl.getUniformLocation(progBlur, 'uTex'), uDir: gl.getUniformLocation(progBlur, 'uDir') },
-    comp:   {
-      uScene:  gl.getUniformLocation(progComp, 'uScene'),
+    sc: {},
+    br: { uTex: gl.getUniformLocation(progBright, 'uTex') },
+    bl: { uTex: gl.getUniformLocation(progBlur, 'uTex'), uDir: gl.getUniformLocation(progBlur, 'uDir') },
+    cp: {
+      uScene: gl.getUniformLocation(progComp, 'uScene'),
       uBloom1: gl.getUniformLocation(progComp, 'uBloom1'),
       uBloom2: gl.getUniformLocation(progComp, 'uBloom2'),
-      uRes:    gl.getUniformLocation(progComp, 'uRes')
+      uExposure: gl.getUniformLocation(progComp, 'uExposure')
     }
   };
   [
-    'uNoiseVol','uCurlVol','uRes','uTime','uCamPos','uCamRight','uCamUp','uCamFwd',
-    'uFovScale','uSteps','uDensityScale','uClusterMode',
-    'uColInner','uColShell','uColDust','uColOuter','uColStar','uColComp','uColArc','uSpikeMode'
-  ].forEach(name => { U.ray[name] = gl.getUniformLocation(progRay, name); });
+    'uPlasmaVol','uRes','uTime','uCamPos','uCamRight','uCamUp','uCamFwd',
+    'uFovScale','uClusterMode','uJwstMode','uShowPlanet','uCompPos','uPlanetPos',
+    'uExposure','uGlareMul','uUvBoost','uRedshiftMix','uNdContrast','uWindSteps'
+  ].forEach(k => { U.sc[k] = gl.getUniformLocation(progScene, k); });
 
   // ---------------------------------------------------------------------------
-  // Camera Basis & Frame Render
+  // Camera, Orbital Mechanics & 2D Scientific Projection
   // ---------------------------------------------------------------------------
+  function getCompanionPos() {
+    const ang = 0.26 + state.time * 0.055;
+    const orbitR = 2.15;
+    return [
+      -0.22 + Math.cos(ang) * orbitR,
+      0.26 * Math.sin(ang) + 0.14,
+      Math.sin(ang) * orbitR * 0.72 - 0.35
+    ];
+  }
+
+  function getPlanetPos() {
+    // Wide slow outer orbit (artistically compressed from b Centauri b's 556 AU so both world and blazing stars share one breathtaking frame!)
+    const ang = 2.14 + state.time * 0.012;
+    const orbitR = 2.88;
+    return [
+      -0.22 + Math.cos(ang) * orbitR,
+      -0.28 + 0.12 * Math.sin(ang),
+      Math.sin(ang) * orbitR * 0.86
+    ];
+  }
+
   function getCameraBasis() {
     const cy = Math.cos(state.yaw), sy = Math.sin(state.yaw);
     const cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
@@ -1564,134 +1799,183 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
     let fx = state.tx - pos[0], fy = state.ty - pos[1], fz = state.tz - pos[2];
     const fl = Math.hypot(fx, fy, fz) || 1;
     fx /= fl; fy /= fl; fz /= fl;
-
-    // World up = (0, 1, 0)
     let rx = -fz, ry = 0, rz = fx;
     const rl = Math.hypot(rx, ry, rz) || 1;
     rx /= rl; rz /= rl;
-
     const ux = ry * fz - rz * fy;
     const uy = rz * fx - rx * fz;
     const uz = rx * fy - ry * fx;
-
     return { pos, fwd: [fx, fy, fz], right: [rx, ry, rz], up: [ux, uy, uz] };
+  }
+
+  function projectToScreen(worldPt, cam, fovScale) {
+    const dx = worldPt[0] - cam.pos[0];
+    const dy = worldPt[1] - cam.pos[1];
+    const dz = worldPt[2] - cam.pos[2];
+    const z = dx * cam.fwd[0] + dy * cam.fwd[1] + dz * cam.fwd[2];
+    if (z <= 0.1) return null;
+    const x = dx * cam.right[0] + dy * cam.right[1] + dz * cam.right[2];
+    const y = dx * cam.up[0] + dy * cam.up[1] + dz * cam.up[2];
+    const aspect = targets.w / targets.h;
+    const ndcX = x / (z * aspect * fovScale);
+    const ndcY = y / (z * fovScale);
+    const cw = canvas.clientWidth || window.innerWidth;
+    const ch = canvas.clientHeight || window.innerHeight;
+    return { x: (ndcX * 0.5 + 0.5) * cw, y: (0.5 - ndcY * 0.5) * ch };
+  }
+
+  const callSun = document.getElementById('call-sun');
+  const callPlanet = document.getElementById('call-planet');
+  const callJwst = document.getElementById('call-jwst');
+  const callArc = document.getElementById('call-arc');
+
+  function updateAnnotations(cam, fovScale, planetPos) {
+    if (state.persp === 'local' && state.model === 'binary' && state.showSun) {
+      const sunPt = [-0.22 - 1.18 * cam.right[0] - 0.52 * cam.up[0],
+                     -1.18 * cam.right[1] - 0.52 * cam.up[1],
+                     -1.18 * cam.right[2] - 0.52 * cam.up[2]];
+      const s = projectToScreen(sunPt, cam, fovScale);
+      if (s && s.x > 40 && s.x < window.innerWidth - 40 && s.y > 90 && s.y < window.innerHeight - 90) {
+        callSun.style.left = s.x + 'px';
+        callSun.style.top = s.y + 'px';
+        callSun.classList.add('visible');
+      } else {
+        callSun.classList.remove('visible');
+      }
+    } else {
+      callSun.classList.remove('visible');
+    }
+
+    if (state.persp === 'local' && state.model === 'binary' && state.showPlanet && state.focusPlanet) {
+      const pTag = [planetPos[0], planetPos[1] - 0.44, planetPos[2]];
+      const sp = projectToScreen(pTag, cam, fovScale);
+      if (sp && sp.x > 60 && sp.x < window.innerWidth - 60 && sp.y > 95 && sp.y < window.innerHeight - 85) {
+        callPlanet.style.left = sp.x + 'px';
+        callPlanet.style.top  = sp.y + 'px';
+        callPlanet.classList.add('visible');
+      } else {
+        callPlanet.classList.remove('visible');
+      }
+    } else {
+      callPlanet.classList.remove('visible');
+    }
+
+    if (state.persp === 'jwst') {
+      const cw = canvas.clientWidth || window.innerWidth;
+      const ch = canvas.clientHeight || window.innerHeight;
+      callJwst.style.left = (cw * 0.50) + 'px';
+      callJwst.style.top  = (ch * 0.43) + 'px';
+      callJwst.classList.add('visible');
+      callArc.style.left = (cw * 0.66) + 'px';
+      callArc.style.top  = (ch * 0.62) + 'px';
+      callArc.classList.add('visible');
+    } else {
+      callJwst.classList.remove('visible');
+      callArc.classList.remove('visible');
+    }
   }
 
   function renderFrame() {
     const cam = getCameraBasis();
-    const spec = SPECTRA[state.spectrum];
-
-    // 1. Volumetric Raymarch Pass -> HDR Scene FBO
-    gl.bindFramebuffer(gl.FRAMEBUFFER, targets.scene.fbo);
-    gl.viewport(0, 0, targets.w, targets.h);
-    gl.useProgram(progRay);
-
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_3D, noiseTex3D);
-    gl.uniform1i(U.ray.uNoiseVol, 0);
-
-    gl.activeTexture(gl.TEXTURE1);
-    gl.bindTexture(gl.TEXTURE_3D, curlTex3D);
-    gl.uniform1i(U.ray.uCurlVol, 1);
-
-    gl.uniform2f(U.ray.uRes, targets.w, targets.h);
-    gl.uniform1f(U.ray.uTime, state.time);
-    gl.uniform3fv(U.ray.uCamPos, cam.pos);
-    gl.uniform3fv(U.ray.uCamRight, cam.right);
-    gl.uniform3fv(U.ray.uCamUp, cam.up);
-    gl.uniform3fv(U.ray.uCamFwd, cam.fwd);
-    // Adaptive portrait FOV so the entire nebula frames gracefully on phones too
+    const compPos = getCompanionPos();
+    const planetPos = getPlanetPos();
+    const sp = SPECTRA[state.spectrum].params;
     const aspect = targets.w / targets.h;
     const baseFov = aspect < 0.85 ? 36 : 25;
-    gl.uniform1f(U.ray.uFovScale, Math.tan(baseFov * Math.PI / 180));
-    const mobileSteps = state.quality === 'ultra' ? 96 : 72;
-    const desktopSteps = state.quality === 'ultra' ? 148 : 112;
-    gl.uniform1i(U.ray.uSteps, isMobile ? mobileSteps : desktopSteps);
-    gl.uniform1f(U.ray.uDensityScale, state.densityScale);
-    gl.uniform1i(U.ray.uClusterMode, state.model === 'cluster' ? 1 : 0);
+    const fovScale = Math.tan(baseFov * Math.PI / 180);
 
-    gl.uniform3fv(U.ray.uColInner, spec.inner);
-    gl.uniform3fv(U.ray.uColShell, spec.shell);
-    gl.uniform3fv(U.ray.uColDust,  spec.dust);
-    gl.uniform3fv(U.ray.uColOuter, spec.outer);
-    gl.uniform3fv(U.ray.uColStar,  spec.star);
-    gl.uniform3fv(U.ray.uColComp,  spec.comp);
-    gl.uniform3fv(U.ray.uColArc,   spec.arc);
-    gl.uniform1f(U.ray.uSpikeMode, spec.spikeMode);
+    // 1. Raytraced 3D Star System + Tenuous Wind + Bow Shock + Speculative Outer World
+    gl.bindFramebuffer(gl.FRAMEBUFFER, targets.scene.fbo);
+    gl.viewport(0, 0, targets.w, targets.h);
+    gl.useProgram(progScene);
+
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_3D, plasmaTex3D);
+    gl.uniform1i(U.sc.uPlasmaVol, 0);
+
+    gl.uniform2f(U.sc.uRes, targets.w, targets.h);
+    gl.uniform1f(U.sc.uTime, state.time);
+    gl.uniform3fv(U.sc.uCamPos, cam.pos);
+    gl.uniform3fv(U.sc.uCamRight, cam.right);
+    gl.uniform3fv(U.sc.uCamUp, cam.up);
+    gl.uniform3fv(U.sc.uCamFwd, cam.fwd);
+    gl.uniform1f(U.sc.uFovScale, fovScale);
+    gl.uniform1i(U.sc.uClusterMode, state.model === 'cluster' ? 1 : 0);
+    gl.uniform1i(U.sc.uJwstMode, state.persp === 'jwst' ? 1 : 0);
+    gl.uniform1i(U.sc.uShowPlanet, state.showPlanet ? 1 : 0);
+    gl.uniform3fv(U.sc.uCompPos, compPos);
+    gl.uniform3fv(U.sc.uPlanetPos, planetPos);
+    gl.uniform1f(U.sc.uExposure, sp[0]);
+    gl.uniform1f(U.sc.uGlareMul, sp[1]);
+    gl.uniform1f(U.sc.uUvBoost, sp[2]);
+    gl.uniform1f(U.sc.uRedshiftMix, sp[3]);
+    gl.uniform1f(U.sc.uNdContrast, sp[4]);
+    gl.uniform1i(U.sc.uWindSteps, isSoftware ? 16 : (isMobile ? 24 : 34));
 
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
-    // 2. Bright Extract -> Half-Res Bloom A
+    // 2. Bright Extract
     gl.bindFramebuffer(gl.FRAMEBUFFER, targets.b1a.fbo);
     gl.viewport(0, 0, targets.b1a.w, targets.b1a.h);
     gl.useProgram(progBright);
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, targets.scene.tex);
-    gl.uniform1i(U.bright.uTex, 0);
+    gl.uniform1i(U.br.uTex, 0);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
-    // 3. Separable Blur Pass 1 (Half-Res H + V)
+    // 3. Dual-Scale Separable Optical Bloom
     gl.useProgram(progBlur);
-    gl.uniform1i(U.blur.uTex, 0);
+    gl.uniform1i(U.bl.uTex, 0);
 
     gl.bindFramebuffer(gl.FRAMEBUFFER, targets.b1b.fbo);
     gl.bindTexture(gl.TEXTURE_2D, targets.b1a.tex);
-    gl.uniform2f(U.blur.uDir, 1.35 / targets.b1a.w, 0.0);
+    gl.uniform2f(U.bl.uDir, 1.4 / targets.b1a.w, 0.0);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
     gl.bindFramebuffer(gl.FRAMEBUFFER, targets.b1a.fbo);
     gl.bindTexture(gl.TEXTURE_2D, targets.b1b.tex);
-    gl.uniform2f(U.blur.uDir, 0.0, 1.35 / targets.b1a.h);
+    gl.uniform2f(U.bl.uDir, 0.0, 1.4 / targets.b1a.h);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
-    // 4. Quarter-Res Wide Atmospheric Bloom (H + V)
     gl.bindFramebuffer(gl.FRAMEBUFFER, targets.b2a.fbo);
     gl.viewport(0, 0, targets.b2a.w, targets.b2a.h);
     gl.bindTexture(gl.TEXTURE_2D, targets.b1a.tex);
-    gl.uniform2f(U.blur.uDir, 1.85 / targets.b2a.w, 0.0);
+    gl.uniform2f(U.bl.uDir, 1.9 / targets.b2a.w, 0.0);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
     gl.bindFramebuffer(gl.FRAMEBUFFER, targets.b2b.fbo);
     gl.bindTexture(gl.TEXTURE_2D, targets.b2a.tex);
-    gl.uniform2f(U.blur.uDir, 0.0, 1.85 / targets.b2a.h);
+    gl.uniform2f(U.bl.uDir, 0.0, 1.9 / targets.b2a.h);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
-    // 5. Final Composite & ACES Tone Map to Screen
+    // 4. Composite & ACES Filmic Tone Map
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, targets.w, targets.h);
     gl.useProgram(progComp);
-
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, targets.scene.tex);
-    gl.uniform1i(U.comp.uScene, 0);
-
-    gl.activeTexture(gl.TEXTURE1);
-    gl.bindTexture(gl.TEXTURE_2D, targets.b1a.tex);
-    gl.uniform1i(U.comp.uBloom1, 1);
-
-    gl.activeTexture(gl.TEXTURE2);
-    gl.bindTexture(gl.TEXTURE_2D, targets.b2b.tex);
-    gl.uniform1i(U.comp.uBloom2, 2);
-
-    gl.uniform2f(U.comp.uRes, targets.w, targets.h);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, targets.scene.tex); gl.uniform1i(U.cp.uScene, 0);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, targets.b1a.tex);   gl.uniform1i(U.cp.uBloom1, 1);
+    gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, targets.b2b.tex);   gl.uniform1i(U.cp.uBloom2, 2);
+    gl.uniform1f(U.cp.uExposure, sp[0]);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+    updateAnnotations(cam, fovScale, planetPos);
   }
 
   // ---------------------------------------------------------------------------
-  // UI Wiring & Controls
+  // UI Wiring
   // ---------------------------------------------------------------------------
   const btnFly = document.getElementById('btn-fly');
   const flyIcon = document.getElementById('fly-icon');
   const flyLabel = document.getElementById('fly-label');
   const rngFlight = document.getElementById('rng-flight');
   const lblFlight = document.getElementById('lbl-flight');
-  const rngDensity = document.getElementById('rng-density');
-  const lblDensity = document.getElementById('lbl-density');
   const lblSpectrum = document.getElementById('lbl-spectrum');
   const lblModel = document.getElementById('lbl-model');
-  const lblQuality = document.getElementById('lbl-quality');
-  const telModel = document.getElementById('tel-model');
-  const telDist = document.getElementById('tel-dist');
+  const lblPersp = document.getElementById('lbl-persp');
+  const telClass = document.getElementById('tel-class');
+  const telView = document.getElementById('tel-view');
+  const chkSun = document.getElementById('chk-sun');
+  const chkPlanet = document.getElementById('chk-planet');
   const btnHud = document.getElementById('btn-hud');
   const btnControls = document.getElementById('btn-controls');
   const btnScience = document.getElementById('btn-science');
@@ -1702,27 +1986,24 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
     btnFly.classList.toggle('active', state.flying);
     btnFly.setAttribute('aria-pressed', String(state.flying));
     flyIcon.textContent = state.flying ? '❚❚' : '▶';
-    flyLabel.textContent = isMobile ? (state.flying ? 'Pause' : 'Fly') : (state.flying ? 'Fly Through' : 'Resume Flight');
+    flyLabel.textContent = isMobile ? (state.flying ? 'Pause' : 'Fly') : (state.flying ? 'Fly In' : 'Resume');
 
     rngFlight.value = String(Math.round(state.flyT * 1000));
     lblFlight.textContent = Math.round(state.flyT * 100) + '%';
 
     lblSpectrum.textContent = SPECTRA[state.spectrum].label;
-    document.querySelectorAll('#spectrum-grid .chip').forEach(b => {
-      b.classList.toggle('active', b.dataset.spectrum === state.spectrum);
-    });
+    document.querySelectorAll('#spectrum-grid .chip').forEach(b => b.classList.toggle('active', b.dataset.spectrum === state.spectrum));
 
-    lblModel.textContent = state.model === 'cluster' ? 'Compact Cluster' : 'Binary Star';
-    telModel.textContent = state.model === 'cluster' ? 'CLUSTER (NIRSPEC)' : 'B-STAR BINARY';
-    document.querySelectorAll('#model-grid .chip').forEach(b => {
-      b.classList.toggle('active', b.dataset.model === state.model);
-    });
+    lblModel.textContent = state.model === 'cluster' ? 'Compact Cluster' : 'B-Type Binary';
+    telClass.textContent = state.model === 'cluster' ? 'CLUSTER · NIRSPEC' : 'B-TYPE · 15,000 K';
+    document.querySelectorAll('#model-grid .chip').forEach(b => b.classList.toggle('active', b.dataset.model === state.model));
 
-    lblQuality.textContent = state.quality === 'ultra' ? 'Observatory' : 'Balanced';
-    document.querySelectorAll('#quality-grid .chip').forEach(b => {
-      b.classList.toggle('active', b.dataset.quality === state.quality);
-    });
+    lblPersp.textContent = state.persp === 'jwst' ? 'From Earth (JWST)' : 'At Earendel';
+    telView.textContent = state.persp === 'jwst' ? 'JWST LENSED ARC' : 'LOCAL 3D SYSTEM';
+    document.querySelectorAll('#persp-grid .chip').forEach(b => b.classList.toggle('active', b.dataset.persp === state.persp));
 
+    chkSun.checked = state.showSun;
+    chkPlanet.checked = state.showPlanet;
     document.body.classList.toggle('hud-hidden', state.hudHidden);
     btnHud.textContent = state.hudHidden ? 'Show UI' : 'Hide UI';
   }
@@ -1738,9 +2019,7 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
 
   btnControls.addEventListener('click', () => setDrawer('controls'));
   btnScience.addEventListener('click', () => setDrawer('science'));
-  document.querySelectorAll('.drawer-close').forEach(b => {
-    b.addEventListener('click', () => setDrawer('none'));
-  });
+  document.querySelectorAll('.drawer-close').forEach(b => b.addEventListener('click', () => setDrawer('none')));
   btnHud.addEventListener('click', () => {
     state.hudHidden = !state.hudHidden;
     if (state.hudHidden) setDrawer('none');
@@ -1748,135 +2027,123 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
   });
 
   btnFly.addEventListener('click', () => {
+    state.persp = 'local';
+    state.focusPlanet = false;
     state.flying = !state.flying;
     if (state.flying && state.flyT >= 0.98) state.flyT = 0.0;
     document.querySelectorAll('#dock [data-view]').forEach(b => b.classList.remove('active'));
     syncUI();
   });
 
-  document.querySelectorAll('#dock [data-view]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const v = VIEWS[btn.dataset.view];
-      if (!v) return;
-      state.flying = false;
+  function applyPresetView(name, instant) {
+    const v = VIEWS[name];
+    if (!v) return;
+    state.flying = false;
+    state.persp = v.persp;
+    state.model = v.model;
+    state.focusPlanet = !!v.focusPlanet;
+    if (v.focusPlanet) {
+      state.showPlanet = true;
+      // Frame the outer ringed gas giant cleanly in the lower-left foreground overlooking blazing Earendel & its golden companion!
+      const pp = getPlanetPos();
+      state.tYaw = -0.68; state.tPitch = 0.08; state.tDist = 1.62;
+      state.ttx = pp[0] + 0.42; state.tty = pp[1] + 0.06; state.ttz = pp[2] - 0.34;
+    } else {
       state.tYaw = v.yaw; state.tPitch = v.pitch; state.tDist = v.dist;
       state.ttx = v.tx; state.tty = v.ty; state.ttz = v.tz;
+    }
+    if (instant) {
+      state.yaw = state.tYaw; state.pitch = state.tPitch; state.dist = state.tDist;
+      state.tx = state.ttx; state.ty = state.tty; state.tz = state.ttz;
+    }
+    syncUI();
+    if (instant || stillMode || isSoftware) renderFrame();
+  }
+
+  document.querySelectorAll('#dock [data-view]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      applyPresetView(btn.dataset.view, stillMode || isSoftware);
       document.querySelectorAll('#dock [data-view]').forEach(b => b.classList.toggle('active', b === btn));
-      syncUI();
     });
   });
 
-  document.querySelectorAll('#spectrum-grid .chip').forEach(btn => {
-    btn.addEventListener('click', () => {
-      state.spectrum = btn.dataset.spectrum;
+  document.querySelectorAll('#spectrum-grid .chip').forEach(b => {
+    b.addEventListener('click', () => { state.spectrum = b.dataset.spectrum; syncUI(); if (stillMode || isSoftware) renderFrame(); });
+  });
+  document.querySelectorAll('#model-grid .chip').forEach(b => {
+    b.addEventListener('click', () => { state.model = b.dataset.model; state.persp = 'local'; state.focusPlanet = false; syncUI(); if (stillMode || isSoftware) renderFrame(); });
+  });
+  document.querySelectorAll('#persp-grid .chip').forEach(b => {
+    b.addEventListener('click', () => {
+      state.persp = b.dataset.persp;
+      if (state.persp === 'jwst') { state.flying = false; state.focusPlanet = false; }
       syncUI();
-      if (stillMode) renderFrame();
+      if (stillMode || isSoftware) renderFrame();
     });
   });
-
-  document.querySelectorAll('#model-grid .chip').forEach(btn => {
-    btn.addEventListener('click', () => {
-      state.model = btn.dataset.model;
-      syncUI();
-      if (stillMode) renderFrame();
-    });
-  });
-
-  document.querySelectorAll('#quality-grid .chip').forEach(btn => {
-    btn.addEventListener('click', () => {
-      state.quality = btn.dataset.quality;
-      resizeTargets(true);
-      syncUI();
-      if (stillMode) renderFrame();
-    });
-  });
+  chkSun.addEventListener('change', () => { state.showSun = chkSun.checked; renderFrame(); });
+  chkPlanet.addEventListener('change', () => { state.showPlanet = chkPlanet.checked; if (!state.showPlanet) state.focusPlanet = false; renderFrame(); });
 
   rngFlight.addEventListener('input', () => {
     state.flying = false;
+    state.persp = 'local';
     state.flyT = parseInt(rngFlight.value, 10) / 1000;
     const p = evalFlightPath(state.flyT);
     state.tYaw = p.yaw; state.tPitch = p.pitch; state.tDist = p.dist;
     state.ttx = p.tx; state.tty = p.ty; state.ttz = p.tz;
     syncUI();
-    if (stillMode) {
+    if (stillMode || isSoftware) {
       Object.assign(state, { yaw: p.yaw, pitch: p.pitch, dist: p.dist, tx: p.tx, ty: p.ty, tz: p.tz });
       renderFrame();
     }
   });
 
-  rngDensity.addEventListener('input', () => {
-    state.densityScale = parseInt(rngDensity.value, 10) / 100;
-    lblDensity.textContent = state.densityScale.toFixed(2) + '×';
-    if (stillMode) renderFrame();
-  });
-
   function savePNG() {
     renderFrame();
     const a = document.createElement('a');
-    a.download = `earendel-whl0137-ls-${state.spectrum}.png`;
+    a.download = `earendel-whl0137-ls-${state.persp}-${state.model}.png`;
     a.href = canvas.toDataURL('image/png');
     a.click();
   }
   document.getElementById('btn-save-png').addEventListener('click', savePNG);
 
-  // Pointer & Wheel Interaction
   function stopFlightForManual() {
-    if (state.flying) {
-      state.flying = false;
-      syncUI();
-    }
+    if (state.flying) { state.flying = false; syncUI(); }
     document.querySelectorAll('#dock [data-view]').forEach(b => b.classList.remove('active'));
   }
 
   canvas.addEventListener('pointerdown', e => {
     canvas.setPointerCapture(e.pointerId);
-    state.dragging = true;
-    state.lastX = e.clientX;
-    state.lastY = e.clientY;
+    state.dragging = true; state.lastX = e.clientX; state.lastY = e.clientY;
     stopFlightForManual();
   });
-
   canvas.addEventListener('pointermove', e => {
     if (!state.dragging) return;
-    const dx = e.clientX - state.lastX;
-    const dy = e.clientY - state.lastY;
-    state.lastX = e.clientX;
-    state.lastY = e.clientY;
+    const dx = e.clientX - state.lastX, dy = e.clientY - state.lastY;
+    state.lastX = e.clientX; state.lastY = e.clientY;
     state.tYaw -= dx * 0.0052;
     state.tPitch = Math.max(-1.42, Math.min(1.42, state.tPitch + dy * 0.0048));
   });
-
   canvas.addEventListener('pointerup', () => { state.dragging = false; });
   canvas.addEventListener('pointercancel', () => { state.dragging = false; });
 
   canvas.addEventListener('wheel', e => {
     e.preventDefault();
     stopFlightForManual();
-    const factor = Math.exp(e.deltaY * 0.0011);
-    state.tDist = Math.max(0.38, Math.min(6.2, state.tDist * factor));
+    state.tDist = Math.max(1.38, Math.min(10.5, state.tDist * Math.exp(e.deltaY * 0.0011)));
   }, { passive: false });
 
-  // Pinch zoom for mobile
   canvas.addEventListener('touchstart', e => {
     if (e.touches.length === 2) {
       state.dragging = false;
-      state.pinchDist = Math.hypot(
-        e.touches[0].clientX - e.touches[1].clientX,
-        e.touches[0].clientY - e.touches[1].clientY
-      );
+      state.pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
       stopFlightForManual();
     }
   }, { passive: true });
-
   canvas.addEventListener('touchmove', e => {
     if (e.touches.length === 2) {
-      const d = Math.hypot(
-        e.touches[0].clientX - e.touches[1].clientX,
-        e.touches[0].clientY - e.touches[1].clientY
-      );
-      if (state.pinchDist > 0) {
-        state.tDist = Math.max(0.38, Math.min(6.2, state.tDist * (state.pinchDist / d)));
-      }
+      const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      if (state.pinchDist > 0) state.tDist = Math.max(1.38, Math.min(10.5, state.tDist * (state.pinchDist / d)));
       state.pinchDist = d;
     }
   }, { passive: true });
@@ -1884,33 +2151,22 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
   window.addEventListener('keydown', e => {
     if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
     const k = e.key.toLowerCase();
-    if (k === ' ') {
-      e.preventDefault();
-      btnFly.click();
-    } else if (k === 'h') {
-      btnHud.click();
-    } else if (k === 'p') {
-      savePNG();
-    } else if (k === 'r') {
-      state.flyT = 0.0;
-      state.flying = true;
-      syncUI();
-    } else if ('wasdqe'.includes(k)) {
-      stopFlightForManual();
-      state.keys.add(k);
-    }
+    if (k === ' ') { e.preventDefault(); btnFly.click(); }
+    else if (k === 'h') btnHud.click();
+    else if (k === 'p') savePNG();
+    else if (k === 'r') { state.persp = 'local'; state.flyT = 0; state.flying = true; syncUI(); }
+    else if ('wasdqe'.includes(k)) { stopFlightForManual(); state.keys.add(k); }
   });
   window.addEventListener('keyup', e => state.keys.delete(e.key.toLowerCase()));
-  window.addEventListener('resize', () => { resizeTargets(false); if (stillMode) renderFrame(); });
+  window.addEventListener('resize', () => { resizeTargets(false); if (stillMode || isSoftware) renderFrame(); });
 
   // ---------------------------------------------------------------------------
-  // Main Animation Loop
+  // Main Loop & Deterministic QA Hook
   // ---------------------------------------------------------------------------
   resizeTargets(true);
   syncUI();
 
   let lastTs = performance.now();
-
   function tick(now) {
     const dt = Math.min(50, Math.max(1, now - lastTs));
     lastTs = now;
@@ -1918,24 +2174,8 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
     state.time += dtSec;
     state.frameCount++;
 
-    // Adaptive FPS protection during live viewing
-    if (!stillMode) {
-      state.smoothDt = state.smoothDt * 0.92 + dt * 0.08;
-      if (state.frameCount % 45 === 0) {
-        if (state.smoothDt > 29 && state.resScale > 0.68) {
-          state.resScale = Math.max(0.68, state.resScale - 0.08);
-          resizeTargets(false);
-        } else if (state.smoothDt < 18 && state.resScale < 1.0) {
-          state.resScale = Math.min(1.0, state.resScale + 0.05);
-          resizeTargets(false);
-        }
-      }
-    }
-
-    // Autonomous smooth fly-through straight into Earendel
-    if (state.flying) {
-      // Smooth 24-second deep approach, then gentle slow continuous orbit inside the heart
-      state.flyT += dtSec / 24.0;
+    if (state.flying && state.persp === 'local') {
+      state.flyT += dtSec / 28.0;
       if (state.flyT > 1.0) state.flyT -= 1.0;
       const p = evalFlightPath(state.flyT);
       state.tYaw = p.yaw; state.tPitch = p.pitch; state.tDist = p.dist;
@@ -1943,18 +2183,15 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
       rngFlight.value = String(Math.round(state.flyT * 1000));
       lblFlight.textContent = Math.round(state.flyT * 100) + '%';
     } else if (state.keys.size > 0) {
-      const cam = getCameraBasis();
-      const spd = dtSec * Math.max(0.55, state.tDist * 0.55);
-      if (state.keys.has('w')) state.tDist = Math.max(0.38, state.tDist - spd);
-      if (state.keys.has('s')) state.tDist = Math.min(6.2, state.tDist + spd);
+      const spd = dtSec * Math.max(0.65, state.tDist * 0.55);
+      if (state.keys.has('w')) state.tDist = Math.max(1.38, state.tDist - spd);
+      if (state.keys.has('s')) state.tDist = Math.min(10.5, state.tDist + spd);
       if (state.keys.has('a')) state.tYaw -= dtSec * 0.85;
       if (state.keys.has('d')) state.tYaw += dtSec * 0.85;
       if (state.keys.has('e')) state.tPitch = Math.min(1.42, state.tPitch + dtSec * 0.65);
       if (state.keys.has('q')) state.tPitch = Math.max(-1.42, state.tPitch - dtSec * 0.65);
-      void cam;
     }
 
-    // Critically damped camera interpolation
     const k = 1.0 - Math.exp(-dtSec * 6.5);
     state.yaw   += (state.tYaw - state.yaw) * k;
     state.pitch += (state.tPitch - state.pitch) * k;
@@ -1963,23 +2200,15 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
     state.ty    += (state.tty - state.ty) * k;
     state.tz    += (state.ttz - state.tz) * k;
 
-    // Live distance telemetry readout (scaled metaphorically from 28.0 GLY down to local light-years inside cavity)
-    if (state.dist > 3.8) {
-      telDist.textContent = '28.0 GLY';
-    } else {
-      const ly = Math.max(0.15, Math.pow(state.dist / 1.8, 2.2) * 3.8);
-      telDist.textContent = ly.toFixed(2) + ' LY CORE';
-    }
-
     renderFrame();
     requestAnimationFrame(tick);
   }
 
-  // Expose deterministic QA hook for automated verification
   window.__earendel = {
     state,
     seek(u) {
       state.flying = false;
+      state.focusPlanet = false;
       state.flyT = Math.max(0, Math.min(1, u));
       const p = evalFlightPath(state.flyT);
       Object.assign(state, {
@@ -1990,26 +2219,18 @@ body.hud-hidden #top-actions:hover { opacity: 1; }
       renderFrame();
       return { glError: gl.getError(), dist: state.dist, res: [targets.w, targets.h] };
     },
-    setSpectrum(name) {
-      if (SPECTRA[name]) { state.spectrum = name; syncUI(); renderFrame(); }
+    setView(name) {
+      applyPresetView(name, true);
+      return { glError: gl.getError(), view: name };
     },
-    setModel(name) {
-      if (name === 'binary' || name === 'cluster') { state.model = name; syncUI(); renderFrame(); }
-    }
+    setSpectrum(name) { if (SPECTRA[name]) { state.spectrum = name; syncUI(); renderFrame(); } },
+    setModel(name) { if (name === 'binary' || name === 'cluster') { state.model = name; state.persp = 'local'; syncUI(); renderFrame(); } },
+    setShowSun(val) { state.showSun = !!val; syncUI(); renderFrame(); }
   };
 
-  // Initial render + fade out preflight screen
   renderFrame();
-  const err = gl.getError();
-  if (err !== gl.NO_ERROR) {
-    state.glErrors++;
-    console.warn('WebGL error code:', err);
-  }
-
-  requestAnimationFrame(() => {
-    loadEl.classList.add('done');
-    if (!stillMode) requestAnimationFrame(tick);
-  });
+  loadEl.style.display = 'none';
+  if (!stillMode && !isSoftware) requestAnimationFrame(tick);
 })();
 </script>
 </body>
